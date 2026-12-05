@@ -79,6 +79,7 @@ export const arboles: Arbol[] = [
   },
   {
     id: 'helecho',
+    vendido: true,
     foto: '/tienda/helecho-japones.jpg',
     nombre: 'Helecho japonés',
     altura: '2.00',
@@ -90,6 +91,7 @@ export const arboles: Arbol[] = [
   },
   {
     id: 'reina',
+    vendido: true,
     foto: '/tienda/reina-isabel.jpg',
     nombre: 'Reina Isabel',
     altura: '2.50',
