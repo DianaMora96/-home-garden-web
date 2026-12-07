@@ -75,7 +75,11 @@ export const proyectos: Proyecto[] = [
     tipo: 'Paisajismo urbano',
     nombre: 'Jardines de Colón',
     texto: 'Suministro y siembra de 4,000 plantas en toda la zona de los jardines de la ciudad de Colón, con especies funcionales como ixora, pancanal, heliconia gallito y jazmín.',
-    datos: [{ valor: '4,000', label: 'plantas sembradas' }],
+    datos: [
+      { valor: '4,000', label: 'plantas sembradas' },
+      { valor: '4', label: 'especies funcionales' },
+      { valor: '2026', label: 'año de siembra' },
+    ],
     fotosPequenas: true,
     fotos: [
       f('jardines-colon-1', 'Cuadrilla sembrando frente al Centro de Arte y Cultura de Colón', 1867),
@@ -123,6 +127,11 @@ export const proyectos: Proyecto[] = [
     nombre: 'PH Galería',
     detalle: 'Pacific Developers',
     texto: 'Suministro de plantas para 100 potes de lujo en las áreas sociales y todo el exterior del PH.',
+    datos: [
+      { valor: '100', label: 'potes de lujo' },
+      { valor: '100', label: 'plantas de interior' },
+      { valor: '2', label: 'áreas exteriores' },
+    ],
     fotos: [
       f('galeria-1', 'PH Galería, áreas sociales', 933),
       f('galeria-2', 'PH Galería, lounge', 933),
