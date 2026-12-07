@@ -72,7 +72,7 @@ export const proyectos: Proyecto[] = [
     id: 'jardines-colon',
     tipo: 'Paisajismo urbano',
     nombre: 'Jardines de Colón',
-    texto: 'Suministro y siembra de 4,000 plantas en toda la zona de los jardines de la ciudad de Colón.',
+    texto: 'Suministro y siembra de 4,000 plantas en toda la zona de los jardines de la ciudad de Colón, con especies funcionales como ixora, pancanal, heliconia gallito y jazmín.',
     datos: [{ valor: '4,000', label: 'plantas sembradas' }],
     // Sin fotos por ahora: la sección se muestra sin fila de fotos hasta que las agreguemos.
     fotos: [],
