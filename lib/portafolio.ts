@@ -69,6 +69,15 @@ export const proyectos: Proyecto[] = [
     ],
   },
   {
+    id: 'jardines-colon',
+    tipo: 'Paisajismo urbano',
+    nombre: 'Jardines de Colón',
+    texto: 'Suministro y siembra de 4,000 plantas en toda la zona de los jardines de la ciudad de Colón.',
+    datos: [{ valor: '4,000', label: 'plantas sembradas' }],
+    // Sin fotos por ahora: la sección se muestra sin fila de fotos hasta que las agreguemos.
+    fotos: [],
+  },
+  {
     id: 'corona',
     tipo: 'Paisajismo de interior',
     nombre: 'Vista Corona, Aeropuerto de Tocumen',
@@ -114,7 +123,7 @@ export const proyectos: Proyecto[] = [
   },
 ];
 
-export const proximamente = ['Museo de Antropología, Vía 5 de Mayo', 'Skyhomes 02', 'Garden 23', 'Casa Coronado', 'Jardines de Ciudad de Colón'];
+export const proximamente = ['Museo de Antropología, Vía 5 de Mayo', 'Skyhomes 02', 'Garden 23', 'Casa Coronado'];
 
 export const fotosVivero: Foto[] = [
   f('vivero-2', 'Árboles grandes en el vivero Home & Garden', 931),

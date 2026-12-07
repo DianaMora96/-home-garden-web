@@ -36,6 +36,7 @@ const textoProyecto = 'Hola Home & Garden, vi su portafolio y quiero conversar s
 // Fotos completas (sin recortar) que pasan solas de derecha a izquierda,
 // igual que "Proyectos" en la tienda. Se pausa al pasar el mouse o tocarla.
 function Desfile({ fotos, nombre, oscuro }: { fotos: Foto[]; nombre: string; oscuro?: boolean }) {
+  if (fotos.length === 0) return null;
   // Repetimos las fotos hasta tener al menos 8, para que la fila nunca quede corta en pantallas anchas.
   let base = fotos;
   while (base.length < 8) base = [...base, ...fotos];
