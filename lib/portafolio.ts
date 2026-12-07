@@ -74,8 +74,15 @@ export const proyectos: Proyecto[] = [
     nombre: 'Jardines de Colón',
     texto: 'Suministro y siembra de 4,000 plantas en toda la zona de los jardines de la ciudad de Colón, con especies funcionales como ixora, pancanal, heliconia gallito y jazmín.',
     datos: [{ valor: '4,000', label: 'plantas sembradas' }],
-    // Sin fotos por ahora: la sección se muestra sin fila de fotos hasta que las agreguemos.
-    fotos: [],
+    fotos: [
+      f('jardines-colon-1', 'Cuadrilla sembrando frente al Centro de Arte y Cultura de Colón', 1867),
+      f('jardines-colon-2', 'Siembra de plantas a lo largo de la acera en Colón', 1867),
+      f('jardines-colon-3', 'Jazmín recién sembrado junto a la calle en Colón', 1867),
+      f('jardines-colon-4', 'Jazmín recién sembrado en un parque de Colón', 1867),
+      f('jardines-colon-5', 'Parque de Colón con jardineras recién sembradas', 1867),
+      f('jardines-colon-6', 'Plantas de jazmín y follaje amarillo listas para sembrar', 1867),
+      f('jardines-colon-7', 'Ixora naranja recién sembrada en Colón', 1050),
+    ],
   },
   {
     id: 'corona',
