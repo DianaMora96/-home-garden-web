@@ -35,13 +35,13 @@ const textoProyecto = 'Hola Home & Garden, vi su portafolio y quiero conversar s
 
 // Fotos completas (sin recortar) que pasan solas de derecha a izquierda,
 // igual que "Proyectos" en la tienda. Se pausa al pasar el mouse o tocarla.
-function Desfile({ fotos, nombre, oscuro }: { fotos: Foto[]; nombre: string; oscuro?: boolean }) {
+function Desfile({ fotos, nombre, oscuro, pequenas }: { fotos: Foto[]; nombre: string; oscuro?: boolean; pequenas?: boolean }) {
   if (fotos.length === 0) return null;
   // Repetimos las fotos hasta tener al menos 8, para que la fila nunca quede corta en pantallas anchas.
   let base = fotos;
   while (base.length < 8) base = [...base, ...fotos];
   return (
-    <div className={`port-fotos${oscuro ? ' port-fotos-oscuro' : ''}`} aria-label={`Fotos de ${nombre}`}>
+    <div className={`port-fotos${oscuro ? ' port-fotos-oscuro' : ''}${pequenas ? ' port-fotos-pequenas' : ''}`} aria-label={`Fotos de ${nombre}`}>
       <div className="port-pista" style={{ '--seg': `${base.length * 6}s` } as CSSProperties}>
         {[...base, ...base].map((foto, i) => (
           <figure key={i} aria-hidden={i >= fotos.length || undefined}>
@@ -169,7 +169,7 @@ export default function Portafolio() {
                   </dl>
                 )}
               </div>
-              <Desfile fotos={p.fotos} nombre={p.nombre} />
+              <Desfile fotos={p.fotos} nombre={p.nombre} pequenas={p.fotosPequenas} />
             </section>
           ))}
         </div>

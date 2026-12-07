@@ -12,6 +12,8 @@ export type Proyecto = {
   texto: string;
   datos?: { valor: string; label: string }[];
   fotos: Foto[];
+  /** Fila de fotos más baja (para fotos horizontales). */
+  fotosPequenas?: boolean;
 };
 
 const f = (src: string, alt: string, w: number, h = 1400, pie?: string): Foto => ({ src: `/portafolio/${src}.jpg`, alt, w, h, pie });
@@ -74,6 +76,7 @@ export const proyectos: Proyecto[] = [
     nombre: 'Jardines de Colón',
     texto: 'Suministro y siembra de 4,000 plantas en toda la zona de los jardines de la ciudad de Colón, con especies funcionales como ixora, pancanal, heliconia gallito y jazmín.',
     datos: [{ valor: '4,000', label: 'plantas sembradas' }],
+    fotosPequenas: true,
     fotos: [
       f('jardines-colon-1', 'Cuadrilla sembrando frente al Centro de Arte y Cultura de Colón', 1867),
       f('jardines-colon-2', 'Siembra de plantas a lo largo de la acera en Colón', 1867),
