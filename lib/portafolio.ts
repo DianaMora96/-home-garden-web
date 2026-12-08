@@ -12,6 +12,8 @@ export type Proyecto = {
   texto: string;
   datos?: { valor: string; label: string }[];
   fotos: Foto[];
+  /** Fila de fotos más baja (para fotos horizontales). */
+  fotosPequenas?: boolean;
 };
 
 const f = (src: string, alt: string, w: number, h = 1400, pie?: string): Foto => ({ src: `/portafolio/${src}.jpg`, alt, w, h, pie });
@@ -69,6 +71,27 @@ export const proyectos: Proyecto[] = [
     ],
   },
   {
+    id: 'jardines-colon',
+    tipo: 'Paisajismo urbano',
+    nombre: 'Jardines de Colón',
+    texto: 'Suministro y siembra de 4,000 plantas en toda la zona de los jardines de la ciudad de Colón, con especies funcionales como ixora, pancanal, heliconia gallito y jazmín.',
+    datos: [
+      { valor: '4,000', label: 'plantas sembradas' },
+      { valor: '4', label: 'especies funcionales' },
+      { valor: '2026', label: 'año de siembra' },
+    ],
+    fotosPequenas: true,
+    fotos: [
+      f('jardines-colon-1', 'Cuadrilla sembrando frente al Centro de Arte y Cultura de Colón', 1867),
+      f('jardines-colon-2', 'Siembra de plantas a lo largo de la acera en Colón', 1867),
+      f('jardines-colon-3', 'Jazmín recién sembrado junto a la calle en Colón', 1867),
+      f('jardines-colon-4', 'Jazmín recién sembrado en un parque de Colón', 1867),
+      f('jardines-colon-5', 'Parque de Colón con jardineras recién sembradas', 1867),
+      f('jardines-colon-6', 'Plantas de jazmín y follaje amarillo listas para sembrar', 1867),
+      f('jardines-colon-7', 'Ixora naranja recién sembrada en Colón', 1050),
+    ],
+  },
+  {
     id: 'corona',
     tipo: 'Paisajismo de interior',
     nombre: 'Vista Corona, Aeropuerto de Tocumen',
@@ -104,6 +127,11 @@ export const proyectos: Proyecto[] = [
     nombre: 'PH Galería',
     detalle: 'Pacific Developers',
     texto: 'Suministro de plantas para 100 potes de lujo en las áreas sociales y todo el exterior del PH.',
+    datos: [
+      { valor: '100', label: 'potes de lujo' },
+      { valor: '100', label: 'plantas de interior' },
+      { valor: '2', label: 'áreas exteriores' },
+    ],
     fotos: [
       f('galeria-1', 'PH Galería, áreas sociales', 933),
       f('galeria-2', 'PH Galería, lounge', 933),
@@ -114,7 +142,7 @@ export const proyectos: Proyecto[] = [
   },
 ];
 
-export const proximamente = ['Museo de Antropología, Vía 5 de Mayo', 'Skyhomes 02', 'Garden 23', 'Casa Coronado', 'Jardines de Ciudad de Colón'];
+export const proximamente = ['Museo de Antropología, Vía 5 de Mayo', 'Skyhomes 02', 'Garden 23', 'Casa Coronado'];
 
 export const fotosVivero: Foto[] = [
   f('vivero-2', 'Árboles grandes en el vivero Home & Garden', 931),
