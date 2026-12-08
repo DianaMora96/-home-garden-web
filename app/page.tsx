@@ -458,6 +458,9 @@ export default function Tienda() {
             <div className="t-seccion-head">
               <span className="t-chip">Proyectos</span>
               <h2>Espacios que ya llenamos de verde</h2>
+              <a className="t-btn t-btn-sol t-proyectos-btn" href="/portafolio">
+                Ver portafolio completo <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
+              </a>
             </div>
           </div>
           <div className="t-carrusel">

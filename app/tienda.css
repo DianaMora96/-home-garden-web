@@ -257,7 +257,8 @@
 @media (max-width: 860px) {
   .t-hero-in { grid-template-columns: 1fr; gap: 36px; padding-top: 32px; padding-bottom: 48px; }
   .t-hero-foto { order: -1; aspect-ratio: 4 / 3.2; margin: 0 6px 0 16px; }
-  .t-barra-nav a:not(.t-barra-wa):not(.t-barra-cat) { display: none; }
+  .t-barra-nav a:not(.t-barra-wa):not(.t-barra-cat):not(.t-barra-port) { display: none; }
+  .t-barra-nav .t-barra-port { border: var(--borde); font-weight: 800; background: var(--mint); }
   .t-barra-logo { height: 34px; }
   .t-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
   .t-pasos-grid { grid-template-columns: 1fr; gap: 28px; }
@@ -268,7 +269,7 @@
 @media (max-width: 560px) {
   .tienda { font-size: 1rem; }
   .t-barra-nav { gap: 6px; font-size: 0.85rem; }
-  .t-barra-nav .t-barra-cat, .t-barra-nav .t-barra-wa { padding: 0.4em 0.75em; margin-left: 0; }
+  .t-barra-nav .t-barra-cat, .t-barra-nav .t-barra-wa, .t-barra-nav .t-barra-port { padding: 0.4em 0.75em; margin-left: 0; }
   .t-barra-logo { height: 30px; }
   .t-hero-sticker { width: 84px; height: 84px; font-size: 0.9rem; left: -14px; bottom: 18px; }
   .t-hero-ctas .t-btn { flex: 1 1 auto; }
@@ -279,6 +280,13 @@
   .t-carrusel img { height: 240px; }
   .t-potes-galeria { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; }
   .t-potes-galeria img:last-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 420px) {
+  .t-barra-in { gap: 8px; }
+  .t-barra-nav { gap: 4px; font-size: 0.8rem; }
+  .t-barra-nav .t-barra-cat, .t-barra-nav .t-barra-wa, .t-barra-nav .t-barra-port { padding: 0.4em 0.6em; }
+  .t-barra-nav .t-barra-wa svg { display: none; }
+  .t-barra-logo { height: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .t-btn, .t-card, .t-btn-tarjeta { transition: none; }
@@ -349,3 +357,4 @@
 .t-pagos-fila { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .t-pagos-fila .t-pago { grid-template-columns: 1fr; justify-items: center; gap: 4px; padding: 0.75em 0.4em; text-align: center; font-size: 0.95rem; }
 .t-pagos-fila .t-campo, .t-pagos-fila btn-yappy { grid-column: 1 / -1; }
+.t-proyectos-btn { align-self: flex-start; margin-top: 4px; }
