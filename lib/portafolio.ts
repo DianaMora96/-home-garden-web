@@ -24,7 +24,7 @@ export const proyectos: Proyecto[] = [
     tipo: 'Diseño y desarrollo de jardín',
     nombre: 'Residencia Balmoral',
     texto:
-      'Diseño y desarrollo del jardín de esta residencia: piscina infinita, terraza en madera y paisajismo tropical envolvente. Suministro integral, desde palmas de 6 metros de altura hasta la grama.',
+      'Diseño y desarrollo del jardín de esta residencia, con paisajismo tropical envolvente. Suministro integral, desde palmas de 6 metros de altura hasta la grama.',
     fotos: [
       f('balmoral-3', 'Residencia Balmoral, vista aérea de la piscina y el jardín', 788),
       f('balmoral-2', 'Residencia Balmoral, jardín reflejado en la piscina', 788),
