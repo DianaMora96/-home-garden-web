@@ -4,6 +4,7 @@ import { Bricolage_Grotesque, Nunito } from 'next/font/google';
 import { ArrowRight, CreditCard, Droplets, Gift, MessageCircle, RefreshCw, Sparkles, Sprout, Sun, TreePine, Truck, Wind } from 'lucide-react';
 import BotonWhatsApp from '@/components/tienda/BotonWhatsApp';
 import CompraYappy from '@/components/tienda/CompraYappy';
+import FotoArbol from '@/components/tienda/FotoArbol';
 import { arboles, formatoBalboas, regalos, SITIO, WHATSAPP } from '@/lib/catalogo';
 import { CDN, entornoYappy, yappyConfigurado } from '@/lib/yappy';
 import './tienda.css';
@@ -323,6 +324,7 @@ export default function Tienda() {
               <span className="t-chip">Disponibles hoy en el vivero</span>
               <h2>Árboles de interior</h2>
               <p>Cada árbol es único: cuando se vende, sale de la tienda. Todos necesitan un espacio con buena luz natural.</p>
+              <p className="t-medidas">Las medidas son de piso a punta, incluyendo el pote y sus raíces.</p>
             </div>
 
             <div className="t-grid">
@@ -330,7 +332,7 @@ export default function Tienda() {
                 <article key={a.id} id={a.id} className="t-card">
                   <div className="t-marco">
                     {a.foto ? (
-                      <img className="t-foto" src={a.foto} alt={`${a.nombre} de ${a.altura} m, árbol del vivero Home & Garden en Panamá`} loading="lazy" />
+                      <FotoArbol foto={a.foto} video={a.video} alt={`${a.nombre} de ${a.altura} m, árbol del vivero Home & Garden en Panamá`} />
                     ) : (
                       <div className="t-ph">
                         <img src="/brand/HG-icono-color.svg" alt="" />
@@ -347,6 +349,7 @@ export default function Tienda() {
                     <h3>{a.nombre}</h3>
                     {a.latin && <p className="t-latin">{a.latin}</p>}
                     <p className="t-desc">{a.descripcion}</p>
+                    {a.nota && <p className="t-nota">{a.nota}</p>}
                     <details className="t-detalles">
                       <summary>Luz y riego</summary>
                       <dl className="t-specs">
