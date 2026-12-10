@@ -266,9 +266,10 @@ const listaArboles: Arbol[] = [
     nuevo: true,
     foto: '/tienda/ficus-145.jpg',
     video: '/tienda/videos/ficus-145.mp4',
-    nombre: 'Ficus de copa',
+    nombre: 'Ficus moclame',
+    latin: 'Ficus microcarpa ‘Moclame’',
     altura: '1.45',
-    etiqueta: 'Copa redonda',
+    etiqueta: 'Ficus de copa',
     descripcion:
       'Tronco recto y copa redonda tipo topiario, con brotes claros. Pequeño y ordenado, perfecto para entradas y balcones.',
     riego: 'Moderado, cuando la superficie de la tierra esté seca',
