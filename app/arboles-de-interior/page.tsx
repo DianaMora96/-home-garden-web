@@ -69,7 +69,7 @@ export default function ArbolesDeInterior() {
             <div className="t-seccion-head">
               <span className="t-chip">{disponibles.length} disponibles hoy en el vivero</span>
               <h1>Árboles de interior</h1>
-              <p>Cada árbol es único: cuando se vende, sale de la tienda. Todos necesitan un espacio con buena luz natural.</p>
+              <p>Los seleccionamos a mano, mes tras mes. Cada uno es una pieza única y muy diferente a los demás: el que elijas no lo va a tener nadie más. Todos necesitan un espacio con buena luz natural.</p>
               <p className="t-medidas">Las medidas son de piso a punta, incluyendo el pote y sus raíces.</p>
             </div>
             <div className="t-grid">
