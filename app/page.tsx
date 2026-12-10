@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Bricolage_Grotesque, Nunito } from 'next/font/google';
 import { ArrowRight, CreditCard, Droplets, Gift, MessageCircle, RefreshCw, Sparkles, Sprout, Sun, TreePine, Truck, Wind } from 'lucide-react';
 import BotonWhatsApp from '@/components/tienda/BotonWhatsApp';
-import CompraYappy from '@/components/tienda/CompraYappy';
-import { arboles, formatoBalboas, regalos, SITIO, WHATSAPP } from '@/lib/catalogo';
+import Barra from '@/components/tienda/Barra';
+import { TarjetaArbol, TarjetaVendido } from '@/components/tienda/TarjetaArbol';
+import { arboles, DESTACADOS, formatoBalboas, regalos, SITIO, WHATSAPP } from '@/lib/catalogo';
 import { CDN, entornoYappy, yappyConfigurado } from '@/lib/yappy';
 import './tienda.css';
 
@@ -119,6 +121,10 @@ function Hoja({ className }: { className: string }) {
 export default function Tienda() {
   const disponibles = arboles.filter((a) => !a.vendido);
   const vendidos = arboles.filter((a) => a.vendido);
+  const portada = [
+    ...DESTACADOS.map((id) => disponibles.find((a) => a.id === id)).filter((a) => a !== undefined),
+    ...disponibles.filter((a) => !DESTACADOS.includes(a.id)),
+  ].slice(0, 3);
   const activo = yappyConfigurado();
   const cdn = CDN[entornoYappy()];
   const wa = (texto?: string) => `https://wa.me/${WHATSAPP}${texto ? `?text=${encodeURIComponent(texto)}` : ''}`;
@@ -145,7 +151,7 @@ export default function Tienda() {
         price: a.precio,
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
-        url: `${SITIO}/#${a.id}`,
+        url: `${SITIO}/arboles-de-interior#${a.id}`,
         itemOffered: { '@type': 'Product', name: a.nombre, description: a.descripcion, ...(a.foto ? { image: `${SITIO}${a.foto}` } : {}) },
       })),
   };
@@ -153,33 +159,7 @@ export default function Tienda() {
   return (
     <div className={`tienda ${display.variable} ${body.variable}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(negocio).replace(/</g, '\\u003c') }} />
-      <header className="t-barra">
-        <div className="t-wrap t-barra-in">
-          <a href="#inicio" aria-label="Home & Garden, inicio">
-            <img src="/brand/HG-logo-horizontal-color.svg" alt="Home & Garden" className="t-barra-logo" />
-          </a>
-          <nav className="t-barra-nav" aria-label="Secciones">
-            <a className="t-barra-regalos" href="#regalos">
-              <Gift size={15} strokeWidth={2.5} aria-hidden="true" /> Regalos
-            </a>
-            <a href="#coleccion">Árboles</a>
-            <a href="#como-comprar">Cómo comprar</a>
-            <a href="#potes">Potes</a>
-            <a href="#proyectos">Proyectos</a>
-            <a href="#cuidados">Cuidados</a>
-            <a className="t-barra-port" href="/portafolio">
-              Portafolio
-            </a>
-            <a className="t-barra-cat" href="https://cuanto.app/homeandgarden" target="_blank" rel="noopener noreferrer">
-              Catálogo
-            </a>
-            <a className="t-barra-wa" href={wa()} target="_blank" rel="noopener noreferrer">
-              <MessageCircle size={16} strokeWidth={2.5} aria-hidden="true" />
-              WhatsApp
-            </a>
-          </nav>
-        </div>
-      </header>
+      <Barra />
 
       <main>
         <section className="t-hero" id="inicio">
@@ -322,49 +302,22 @@ export default function Tienda() {
             <div className="t-seccion-head">
               <span className="t-chip">Disponibles hoy en el vivero</span>
               <h2>Árboles de interior</h2>
-              <p>Cada árbol es único: cuando se vende, sale de la tienda. Todos necesitan un espacio con buena luz natural.</p>
+              <p>Los seleccionamos a mano, mes tras mes. Cada uno es una pieza única y muy diferente a los demás: el que elijas no lo va a tener nadie más. Todos necesitan un espacio con buena luz natural.</p>
+              <p className="t-medidas">Las medidas son de piso a punta, incluyendo el pote y sus raíces.</p>
             </div>
 
             <div className="t-grid">
-              {disponibles.map((a) => (
-                <article key={a.id} id={a.id} className="t-card">
-                  <div className="t-marco">
-                    {a.foto ? (
-                      <img className="t-foto" src={a.foto} alt={`${a.nombre} de ${a.altura} m, árbol del vivero Home & Garden en Panamá`} loading="lazy" />
-                    ) : (
-                      <div className="t-ph">
-                        <img src="/brand/HG-icono-color.svg" alt="" />
-                        <span>Foto pronto</span>
-                      </div>
-                    )}
-                    {a.nuevo && <span className="t-nuevo">New</span>}
-                    <span className="t-altura">
-                      <b>{a.altura} m</b> de alto
-                    </span>
-                  </div>
-                  <div className="t-card-info">
-                    <span className="t-etiqueta">{a.etiqueta}</span>
-                    <h3>{a.nombre}</h3>
-                    {a.latin && <p className="t-latin">{a.latin}</p>}
-                    <p className="t-desc">{a.descripcion}</p>
-                    <details className="t-detalles">
-                      <summary>Luz y riego</summary>
-                      <dl className="t-specs">
-                        <div>
-                          <dt>Luz</dt>
-                          <dd>Muy luminosa, luz natural abundante</dd>
-                        </div>
-                        <div>
-                          <dt>Riego</dt>
-                          <dd>{a.riego}</dd>
-                        </div>
-                      </dl>
-                    </details>
-                    <CompraYappy arbol={a} cdn={cdn} activo={activo} />
-                  </div>
-                </article>
+              {portada.map((a) => (
+                <TarjetaArbol key={a.id} a={a} cdn={cdn} activo={activo} />
               ))}
             </div>
+            {disponibles.length > 3 && (
+              <div className="t-ver-mas">
+                <Link className="t-btn t-btn-sol t-btn-grande" href="/arboles-de-interior">
+                  Ver los {disponibles.length} árboles <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
+                </Link>
+              </div>
+            )}
           </div>
         </section>
 
@@ -377,24 +330,8 @@ export default function Tienda() {
                 <p>Cada pieza es única y no se repite. ¿Te gustó alguna? Escríbenos y buscamos una parecida en el vivero.</p>
               </div>
               <div className="t-vendidos-grid">
-                {vendidos.map((a) => (
-                  <article key={a.id} className="t-vendido">
-                    <div className="t-marco">
-                      {a.foto ? (
-                        <img className="t-foto" src={a.foto} alt={a.nombre} />
-                      ) : (
-                        <div className="t-ph">
-                          <img src="/brand/HG-icono-color.svg" alt="" />
-                        </div>
-                      )}
-                      <span className="t-sello">Vendido</span>
-                    </div>
-                    <h3>{a.nombre}</h3>
-                    <p>
-                      {a.altura} m · {a.etiqueta}
-                    </p>
-                    {a.precio != null && <p className="t-vendido-precio">Vendido en {formatoBalboas(a.precio)}</p>}
-                  </article>
+                {vendidos.slice(0, 3).map((a) => (
+                  <TarjetaVendido key={a.id} a={a} />
                 ))}
               </div>
               <a
@@ -405,6 +342,11 @@ export default function Tienda() {
               >
                 Quiero uno parecido <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
               </a>
+              {vendidos.length > 3 && (
+                <Link className="t-btn t-btn-blanco t-vendidos-cta" href="/arboles-de-interior#vendidos">
+                  Ver más vendidos
+                </Link>
+              )}
             </div>
           </section>
         )}

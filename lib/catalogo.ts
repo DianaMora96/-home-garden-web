@@ -36,12 +36,247 @@ export type Arbol = {
   vendido?: boolean;
   nuevo?: boolean;
   foto?: string;
+  /** Video corto (siempre sin sonido) que se ve como segunda vista de la tarjeta. */
+  video?: string;
+  /** Nota extra que se muestra en la tarjeta. */
+  nota?: string;
 };
 
-export const arboles: Arbol[] = [
+const listaArboles: Arbol[] = [
+  {
+    id: 'olivo-negro-210',
+    nuevo: true,
+    foto: '/tienda/olivo-negro-210.jpg',
+    video: '/tienda/videos/olivo-negro-210.mp4',
+    nombre: 'Olivo negro',
+    altura: '2.10',
+    etiqueta: 'Hoja menuda',
+    descripcion:
+      'Una pieza escultural que llena de textura salas y recibidores luminosos.',
+    nota: 'Viene con su amarre de tutoreo: un hilo que guía el tronco para que siga creciendo derecho y fuerte.',
+    riego: 'Constante',
+    precio: 450,
+  },
+  {
+    id: 'ficus-lyrata-260',
+    nuevo: true,
+    foto: '/tienda/ficus-lyrata-260.jpg',
+    video: '/tienda/videos/ficus-lyrata-260.mp4',
+    nombre: 'Ficus lyrata',
+    latin: 'Ficus lyrata',
+    altura: '2.60',
+    etiqueta: 'Hoja grande',
+    descripcion:
+      'El ficus más buscado en decoración, protagonista en salas y lobbies.',
+    riego: 'Moderado, cuando la superficie de la tierra esté seca',
+    precio: 285,
+  },
+  {
+    id: 'helecho-245',
+    nuevo: true,
+    foto: '/tienda/helecho-245.jpg',
+    nombre: 'Helecho japonés',
+    altura: '2.45',
+    etiqueta: 'Pote de 55 cm',
+    descripcion:
+      'Copa amplia de hojas finas como plumas sobre tallos esbeltos. Viene en un pote color terracota de 55 cm de diámetro.',
+    riego: 'Frecuente, manteniendo la tierra ligeramente húmeda',
+    precio: 265,
+  },
+  {
+    id: 'dracaena-reflexa',
+    nuevo: true,
+    foto: '/tienda/dracaena-reflexa.jpg',
+    nombre: 'Dracaena reflexa verde',
+    latin: 'Dracaena reflexa',
+    altura: '2.50',
+    etiqueta: 'Varios tallos',
+    descripcion:
+      'También llamada plomel. Tallos múltiples cubiertos de hojas finas en espiral: frondosa, tropical y con mucha presencia.',
+    riego: 'Moderado, cuando la superficie de la tierra esté seca',
+    precio: 260,
+  },
+  {
+    id: 'terminalia-170',
+    nuevo: true,
+    foto: '/tienda/terminalia-170.jpg',
+    video: '/tienda/videos/terminalia-170.mp4',
+    nombre: 'Terminalia mantaly',
+    latin: 'Terminalia mantaly',
+    altura: '1.70',
+    etiqueta: 'Copa en pisos',
+    descripcion:
+      'Tronco recto y ramas que crecen en niveles, como una pagoda. Silueta limpia y moderna para espacios muy luminosos.',
+    riego: 'Moderado, sin encharcar',
+    precio: 250,
+  },
+  {
+    id: 'schefflera-hoja-gigante',
+    nuevo: true,
+    foto: '/tienda/schefflera-hoja-gigante.jpg',
+    video: '/tienda/videos/schefflera-hoja-gigante.mp4',
+    nombre: 'Schefflera hoja gigante',
+    altura: '2.60',
+    etiqueta: 'Hoja grande',
+    descripcion:
+      'Hojas grandes en forma de sombrilla sobre un tronco alto y esbelto. Tropical y llamativa para techos altos.',
+    riego: 'Moderado, cuando la superficie de la tierra esté seca',
+    precio: 230,
+  },
+  {
+    id: 'ficus-audrey',
+    nuevo: true,
+    foto: '/tienda/ficus-audrey.jpg',
+    video: '/tienda/videos/ficus-audrey.mp4',
+    nombre: 'Ficus Audrey',
+    latin: 'Ficus benghalensis',
+    altura: '1.80',
+    etiqueta: 'Hoja aterciopelada',
+    descripcion:
+      'Hojas ovaladas de nervaduras claras sobre un tronco claro. Un ficus moderno y resistente para salas luminosas.',
+    riego: 'Moderado, cuando la superficie de la tierra esté seca',
+    precio: 185,
+  },
+  {
+    id: 'ficus-triangularis',
+    nuevo: true,
+    foto: '/tienda/ficus-triangularis.jpg',
+    video: '/tienda/videos/ficus-triangularis.mp4',
+    nombre: 'Ficus triangularis',
+    latin: 'Ficus triangularis',
+    altura: '3.00',
+    etiqueta: 'Hoja triangular',
+    descripcion:
+      'Tronco alto y ligero con hojas en forma de triángulo. Tres metros de verde fresco para dobles alturas.',
+    riego: 'Moderado, cuando la superficie de la tierra esté seca',
+    precio: 185,
+  },
+  {
+    id: 'alii-210',
+    nuevo: true,
+    foto: '/tienda/alii-210.jpg',
+    video: '/tienda/videos/alii-210.mp4',
+    nombre: 'Ficus Alii',
+    latin: 'Ficus maclellandii',
+    altura: '2.10',
+    etiqueta: 'Hoja alargada',
+    descripcion:
+      'Hojas largas y finas que caen con elegancia. Uno de los ficus más agradecidos en interior, ideal para esquinas altas.',
+    riego: 'Moderado, cuando la superficie de la tierra esté seca',
+    precio: 185,
+  },
+  {
+    id: 'helecho-200',
+    nuevo: true,
+    foto: '/tienda/helecho-200.jpg',
+    video: '/tienda/videos/helecho-200.mp4',
+    nombre: 'Helecho japonés',
+    altura: '2.00',
+    etiqueta: 'Follaje fino',
+    descripcion:
+      'Tronco esbelto y follaje fino como plumas. Ligero y fresco, suaviza cualquier rincón luminoso.',
+    riego: 'Frecuente, manteniendo la tierra ligeramente húmeda',
+    precio: 185,
+  },
+  {
+    id: 'pittosporum-185',
+    nuevo: true,
+    foto: '/tienda/pittosporum-185.jpg',
+    video: '/tienda/videos/pittosporum-185.mp4',
+    nombre: 'Pittosporum tobira',
+    latin: 'Pittosporum tobira',
+    altura: '1.85',
+    etiqueta: 'Copa abierta',
+    descripcion:
+      'Ramas abiertas en forma de copa y hojas brillantes en rosetas.',
+    riego: 'Moderado, sin encharcar',
+    precio: 180,
+  },
+  {
+    id: 'pittosporum-180',
+    nuevo: true,
+    foto: '/tienda/pittosporum-180.jpg',
+    video: '/tienda/videos/pittosporum-180.mp4',
+    nombre: 'Pittosporum tobira',
+    latin: 'Pittosporum tobira',
+    altura: '1.80',
+    etiqueta: 'Hoja perenne',
+    descripcion:
+      'Varias ramas que suben desde la base, con hojas brillantes en rosetas.',
+    riego: 'Moderado, sin encharcar',
+    precio: 180,
+  },
+  {
+    id: 'pittosporum-180-b',
+    nuevo: true,
+    vendido: true,
+    foto: '/tienda/pittosporum-180-b.jpg',
+    video: '/tienda/videos/pittosporum-180-b.mp4',
+    nombre: 'Pittosporum tobira',
+    latin: 'Pittosporum tobira',
+    altura: '1.80',
+    etiqueta: 'Hoja perenne',
+    descripcion:
+      'Copa alta y una rama que se abre hacia un lado, con hojas brillantes en rosetas. Para espacios muy luminosos.',
+    riego: 'Moderado, sin encharcar',
+    precio: 180,
+  },
+  {
+    id: 'ficus-lyrata-bambino',
+    nuevo: true,
+    foto: '/tienda/ficus-lyrata-bambino.jpg',
+    video: '/tienda/videos/ficus-lyrata-bambino.mp4',
+    nombre: 'Ficus lyrata bambino',
+    latin: 'Ficus lyrata ‘Bambino’',
+    altura: '1.65',
+    etiqueta: 'Compacto',
+    descripcion:
+      'La versión compacta del ficus lyrata, con hojas más pequeñas sobre un tronco ramificado. Elegante y fácil de ubicar.',
+    riego: 'Moderado, cuando la superficie de la tierra esté seca',
+    precio: 145,
+  },
+  {
+    id: 'mexicali-150',
+    nuevo: true,
+    foto: '/tienda/mexicali-150.jpg',
+    video: '/tienda/videos/mexicali-150.mp4',
+    nombre: 'Ficus Mexicali',
+    altura: '1.50',
+    etiqueta: 'Copa densa',
+    descripcion:
+      'Copa amplia y frondosa de hoja alargada y brillante. Llena de verde un rincón luminoso.',
+    riego: 'Moderado, cuando la superficie de la tierra esté seca',
+    precio: 165,
+  },
+  {
+    id: 'arbusto-japones',
+    nuevo: true,
+    foto: '/tienda/arbusto-japones.jpg',
+    video: '/tienda/videos/arbusto-japones.mp4',
+    nombre: 'Arbusto japonés',
+    altura: '1.70',
+    etiqueta: 'Hoja menuda',
+    descripcion:
+      'Ramas finas cubiertas de hojitas redondeadas y flores amarillas muy sutiles. Ligero y delicado, ideal para balcones y rincones con buena luz.',
+    riego: 'Moderado, cuando la superficie de la tierra esté seca',
+    precio: 85,
+  },
+  {
+    id: 'ficus-145',
+    nuevo: true,
+    foto: '/tienda/ficus-145.jpg',
+    video: '/tienda/videos/ficus-145.mp4',
+    nombre: 'Ficus moclame',
+    latin: 'Ficus microcarpa ‘Moclame’',
+    altura: '1.45',
+    etiqueta: 'Ficus de copa',
+    descripcion:
+      'Tronco recto y copa redonda tipo topiario, con brotes claros. Pequeño y ordenado, perfecto para entradas y balcones.',
+    riego: 'Moderado, cuando la superficie de la tierra esté seca',
+    precio: 68,
+  },
   {
     id: 'jabuticaba',
-    nuevo: true,
     foto: '/tienda/jabuticaba.jpg',
     nombre: 'Jabuticaba',
     latin: 'Plinia cauliflora',
@@ -167,7 +402,7 @@ export const arboles: Arbol[] = [
     altura: '1.80',
     etiqueta: 'Hoja perenne',
     descripcion:
-      'Hojas brillantes en rosetas y ramas abiertas. Necesita un espacio muy luminoso, junto a ventanales o en balcón.',
+      'Hojas brillantes en rosetas y ramas abiertas.',
     riego: 'Moderado, sin encharcar',
     precio: 185,
   },
@@ -227,12 +462,19 @@ export const arboles: Arbol[] = [
     altura: '1.70',
     etiqueta: 'Hoja perenne',
     descripcion:
-      'Hojas brillantes en rosetas y forma compacta. Necesita un espacio muy luminoso, junto a ventanales o en balcón.',
+      'Hojas brillantes en rosetas y forma compacta.',
     riego: 'Moderado, sin encharcar',
     precio: 185,
   },
 ];
 
+const alfabetico = (x: Arbol, y: Arbol) => x.nombre.localeCompare(y.nombre, 'es', { sensitivity: 'base' }) || Number(x.altura) - Number(y.altura);
+
+/** Primero los árboles nuevos ("New") en orden alfabético; los anteriores quedan abajo, en el orden de la lista. */
+export const arboles: Arbol[] = [...listaArboles.filter((a) => a.nuevo).sort(alfabetico), ...listaArboles.filter((a) => !a.nuevo)];
+
+/** Los 3 árboles que se ven en la portada (por id), en este orden. */
+export const DESTACADOS = ['olivo-negro-210', 'terminalia-170', 'pittosporum-185'];
 
 export function formatoBalboas(monto: number): string {
   return `B/. ${monto.toLocaleString('es-PA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;

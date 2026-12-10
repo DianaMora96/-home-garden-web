@@ -118,6 +118,12 @@
 
 .t-marco { position: relative; overflow: hidden; background: linear-gradient(180deg, #e3f4d3 0%, #c3e0a8 100%); }
 .t-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.t-medios { position: absolute; inset: 0; }
+.t-vistas { position: absolute; top: 14px; left: 14px; z-index: 1; display: inline-flex; padding: 3px; border: var(--borde); border-radius: 999px; background: #fff; box-shadow: 2px 2px 0 var(--forest); }
+.t-vistas button { display: inline-flex; align-items: center; gap: 0.3em; padding: 0.3em 0.75em; border: 0; border-radius: 999px; background: transparent; color: var(--forest); font: inherit; font-weight: 800; font-size: 0.8rem; cursor: pointer; }
+.t-vistas button.activo { background: var(--forest); color: #fff; }
+.t-card .t-nota { padding: 0.6em 0.8em; border-radius: 12px; background: #fff3c4; color: var(--forest); font-size: 0.88rem; font-weight: 600; }
+.t-medidas { margin-top: 6px; font-weight: 700; font-size: 0.92rem; }
 .t-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--forest); }
 .t-ph img { width: 54px; opacity: 0.6; }
 .t-ph span { font-weight: 700; font-size: 0.85rem; opacity: 0.75; }
@@ -183,6 +189,7 @@
 .t-vendido p { font-size: 0.85rem; color: var(--ink-soft); }
 .t-vendido .t-vendido-precio { font-weight: 700; }
 .t-sello { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-10deg); padding: 0.3em 1em; border: var(--borde); border-radius: 999px; background: var(--coral); color: var(--forest); font-family: var(--t-display), sans-serif; font-weight: 800; font-size: 1rem; white-space: nowrap; box-shadow: 2px 2px 0 var(--forest); }
+.t-liston { position: absolute; z-index: 1; top: 11%; right: -16%; width: 72%; transform: rotate(38deg); background: #fff; border-top: 2.5px solid var(--forest); border-bottom: 2.5px solid var(--forest); box-shadow: 0 3px 0 rgba(18, 61, 36, 0.25); text-align: center; padding: 0.4em 0; color: var(--forest); font-family: var(--t-display), sans-serif; font-weight: 800; font-size: clamp(0.62rem, 1.05vw, 0.9rem); white-space: nowrap; }
 .t-vendidos-cta { margin-top: 32px; }
 
 /* Más plantas */
@@ -251,14 +258,11 @@
 .t-pie-equipo:hover { opacity: 1; text-decoration: underline; }
 
 @media (max-width: 1000px) {
-  .t-barra-nav a:not(.t-barra-wa):not(.t-barra-port):not(.t-barra-cat):not([href="#coleccion"]) { display: none; }
   .t-vendidos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
   .t-hero-in { grid-template-columns: 1fr; gap: 36px; padding-top: 32px; padding-bottom: 48px; }
   .t-hero-foto { order: -1; aspect-ratio: 4 / 3.2; margin: 0 6px 0 16px; }
-  .t-barra-nav a:not(.t-barra-wa):not(.t-barra-cat):not(.t-barra-port) { display: none; }
-  .t-barra-nav .t-barra-port { border: var(--borde); font-weight: 800; background: var(--mint); }
   .t-barra-logo { height: 34px; }
   .t-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
   .t-pasos-grid { grid-template-columns: 1fr; gap: 28px; }
@@ -358,3 +362,25 @@
 .t-pagos-fila .t-pago { grid-template-columns: 1fr; justify-items: center; gap: 4px; padding: 0.75em 0.4em; text-align: center; font-size: 0.95rem; }
 .t-pagos-fila .t-campo, .t-pagos-fila btn-yappy { grid-column: 1 / -1; }
 .t-proyectos-btn { align-self: flex-start; margin-top: 4px; }
+
+/* Menú desplegable (celular) y "ver más" */
+.t-menu { display: none; position: relative; }
+.t-menu summary { display: inline-flex; align-items: center; gap: 0.35em; padding: 0.45em 0.9em; border: var(--borde); border-radius: 999px; background: var(--sol); color: var(--forest); font-weight: 800; cursor: pointer; list-style: none; }
+.t-menu summary::-webkit-details-marker { display: none; }
+.t-menu-lista { position: absolute; right: 0; top: calc(100% + 10px); display: flex; flex-direction: column; min-width: 220px; padding: 8px; border: var(--borde); border-radius: 18px; background: #fff; box-shadow: var(--sombra); }
+.t-menu-lista a { padding: 0.7em 0.9em; border-radius: 12px; font-size: 1rem; }
+@media (max-width: 1000px) {
+  .t-barra-nav .t-barra-link { display: none; }
+  .t-menu { display: block; }
+}
+.t-ver-mas { display: flex; justify-content: center; margin-top: 40px; }
+.t-vendidos-cta + .t-vendidos-cta { margin-left: 12px; }
+.t-coleccion-pagina { padding-top: 40px; }
+.t-coleccion-pagina h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); color: var(--forest); }
+.t-volver { display: inline-flex; align-items: center; gap: 0.35em; margin-bottom: 18px; color: var(--forest); font-weight: 800; text-decoration: none; }
+.t-volver:hover { text-decoration: underline; }
+
+.t-card-vendida .t-foto, .t-card-vendida video { filter: saturate(0.75); }
+.t-vendida-aviso { display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 14px; }
+.t-vendida-aviso p { font-weight: 800; color: var(--forest); }
+.t-vendida-aviso .t-btn { justify-content: center; }
