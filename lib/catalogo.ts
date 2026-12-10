@@ -42,7 +42,7 @@ export type Arbol = {
   nota?: string;
 };
 
-export const arboles: Arbol[] = [
+const listaArboles: Arbol[] = [
   {
     id: 'olivo-negro-210',
     nuevo: true,
@@ -275,7 +275,6 @@ export const arboles: Arbol[] = [
   },
   {
     id: 'jabuticaba',
-    nuevo: true,
     foto: '/tienda/jabuticaba.jpg',
     nombre: 'Jabuticaba',
     latin: 'Plinia cauliflora',
@@ -467,6 +466,10 @@ export const arboles: Arbol[] = [
   },
 ];
 
+/** Árboles en orden alfabético (y de menor a mayor altura cuando el nombre se repite). */
+export const arboles: Arbol[] = [...listaArboles].sort(
+  (x, y) => x.nombre.localeCompare(y.nombre, 'es', { sensitivity: 'base' }) || Number(x.altura) - Number(y.altura),
+);
 
 export function formatoBalboas(monto: number): string {
   return `B/. ${monto.toLocaleString('es-PA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
