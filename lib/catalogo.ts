@@ -52,7 +52,7 @@ const listaArboles: Arbol[] = [
     altura: '2.10',
     etiqueta: 'Hoja menuda',
     descripcion:
-      'Ramas en pisos que caen con gracia y hoja pequeña y brillante. Una pieza escultural que llena de textura salas y recibidores luminosos.',
+      'Una pieza escultural que llena de textura salas y recibidores luminosos.',
     nota: 'Viene con su amarre de tutoreo: un hilo que guía el tronco para que siga creciendo derecho y fuerte.',
     riego: 'Constante',
     precio: 450,
@@ -65,9 +65,9 @@ const listaArboles: Arbol[] = [
     nombre: 'Ficus lyrata',
     latin: 'Ficus lyrata',
     altura: '2.60',
-    etiqueta: 'Hoja de violín',
+    etiqueta: 'Hoja grande',
     descripcion:
-      'Hojas grandes en forma de violín sobre varios tallos. El ficus más buscado en decoración, protagonista en salas y lobbies.',
+      'El ficus más buscado en decoración, protagonista en salas y lobbies.',
     riego: 'Moderado, cuando la superficie de la tierra esté seca',
     precio: 285,
   },
@@ -229,9 +229,9 @@ const listaArboles: Arbol[] = [
     nombre: 'Ficus lyrata bambino',
     latin: 'Ficus lyrata ‘Bambino’',
     altura: '1.65',
-    etiqueta: 'Hoja de violín',
+    etiqueta: 'Compacto',
     descripcion:
-      'La versión compacta del ficus lyrata: hojas de violín más pequeñas sobre un tronco ramificado. Elegante y fácil de ubicar.',
+      'La versión compacta del ficus lyrata, con hojas más pequeñas sobre un tronco ramificado. Elegante y fácil de ubicar.',
     riego: 'Moderado, cuando la superficie de la tierra esté seca',
     precio: 145,
   },
@@ -257,7 +257,7 @@ const listaArboles: Arbol[] = [
     altura: '1.70',
     etiqueta: 'Hoja menuda',
     descripcion:
-      'Ramas finas cubiertas de hojitas redondeadas. Ligero y delicado, ideal para balcones y rincones con buena luz.',
+      'Ramas finas cubiertas de hojitas redondeadas y flores amarillas muy sutiles. Ligero y delicado, ideal para balcones y rincones con buena luz.',
     riego: 'Moderado, cuando la superficie de la tierra esté seca',
     precio: 85,
   },
