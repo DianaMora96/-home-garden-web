@@ -232,7 +232,7 @@ export const arboles: Arbol[] = [
     descripcion:
       'La versión compacta del ficus lyrata: hojas de violín más pequeñas sobre un tronco ramificado. Elegante y fácil de ubicar.',
     riego: 'Moderado, cuando la superficie de la tierra esté seca',
-    precio: 165,
+    precio: 145,
   },
   {
     id: 'mexicali-150',
