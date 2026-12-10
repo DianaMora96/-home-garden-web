@@ -188,7 +188,7 @@ const listaArboles: Arbol[] = [
     altura: '1.85',
     etiqueta: 'Copa abierta',
     descripcion:
-      'Ramas abiertas en forma de copa y hojas brillantes en rosetas. Necesita un espacio muy luminoso, junto a ventanales o en balcón.',
+      'Ramas abiertas en forma de copa y hojas brillantes en rosetas.',
     riego: 'Moderado, sin encharcar',
     precio: 180,
   },
@@ -202,7 +202,7 @@ const listaArboles: Arbol[] = [
     altura: '1.80',
     etiqueta: 'Hoja perenne',
     descripcion:
-      'Varias ramas que suben desde la base, con hojas brillantes en rosetas. Necesita un espacio muy luminoso, junto a ventanales o en balcón.',
+      'Varias ramas que suben desde la base, con hojas brillantes en rosetas.',
     riego: 'Moderado, sin encharcar',
     precio: 180,
   },
@@ -402,7 +402,7 @@ const listaArboles: Arbol[] = [
     altura: '1.80',
     etiqueta: 'Hoja perenne',
     descripcion:
-      'Hojas brillantes en rosetas y ramas abiertas. Necesita un espacio muy luminoso, junto a ventanales o en balcón.',
+      'Hojas brillantes en rosetas y ramas abiertas.',
     riego: 'Moderado, sin encharcar',
     precio: 185,
   },
@@ -462,7 +462,7 @@ const listaArboles: Arbol[] = [
     altura: '1.70',
     etiqueta: 'Hoja perenne',
     descripcion:
-      'Hojas brillantes en rosetas y forma compacta. Necesita un espacio muy luminoso, junto a ventanales o en balcón.',
+      'Hojas brillantes en rosetas y forma compacta.',
     riego: 'Moderado, sin encharcar',
     precio: 185,
   },
