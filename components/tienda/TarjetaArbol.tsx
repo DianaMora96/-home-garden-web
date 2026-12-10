@@ -57,7 +57,7 @@ export function TarjetaVendido({ a }: { a: Arbol }) {
             <img src="/brand/HG-icono-color.svg" alt="" />
           </div>
         )}
-        <span className="t-sello">💚 Adoptado</span>
+        <span className="t-liston">¡Se fue a casa! 🌿</span>
       </div>
       <h3>{a.nombre}</h3>
       <p>

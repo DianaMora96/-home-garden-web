@@ -188,8 +188,8 @@
 .t-vendido h3 { font-size: 1.2rem; color: var(--forest); }
 .t-vendido p { font-size: 0.85rem; color: var(--ink-soft); }
 .t-vendido .t-vendido-precio { font-weight: 700; }
-.t-vendido .t-marco::after { content: ''; position: absolute; inset: 0; background: rgba(18, 61, 36, 0.35); pointer-events: none; }
-.t-sello { position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-6deg); padding: 0.45em 0.95em; border: 2.5px solid var(--forest); border-radius: 999px; background: #fff; color: var(--forest); font-family: var(--t-display), sans-serif; font-weight: 800; font-size: clamp(0.85rem, 1.6vw, 1.15rem); white-space: nowrap; box-shadow: 3px 3px 0 var(--forest); }
+.t-sello { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-10deg); padding: 0.3em 1em; border: var(--borde); border-radius: 999px; background: var(--coral); color: var(--forest); font-family: var(--t-display), sans-serif; font-weight: 800; font-size: 1rem; white-space: nowrap; box-shadow: 2px 2px 0 var(--forest); }
+.t-liston { position: absolute; z-index: 1; top: 11%; right: -16%; width: 72%; transform: rotate(38deg); background: #fff; border-top: 2.5px solid var(--forest); border-bottom: 2.5px solid var(--forest); box-shadow: 0 3px 0 rgba(18, 61, 36, 0.25); text-align: center; padding: 0.4em 0; color: var(--forest); font-family: var(--t-display), sans-serif; font-weight: 800; font-size: clamp(0.62rem, 1.05vw, 0.9rem); white-space: nowrap; }
 .t-vendidos-cta { margin-top: 32px; }
 
 /* Más plantas */
