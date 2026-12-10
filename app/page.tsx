@@ -6,7 +6,7 @@ import { ArrowRight, CreditCard, Droplets, Gift, MessageCircle, RefreshCw, Spark
 import BotonWhatsApp from '@/components/tienda/BotonWhatsApp';
 import Barra from '@/components/tienda/Barra';
 import { TarjetaArbol, TarjetaVendido } from '@/components/tienda/TarjetaArbol';
-import { arboles, formatoBalboas, regalos, SITIO, WHATSAPP } from '@/lib/catalogo';
+import { arboles, DESTACADOS, formatoBalboas, regalos, SITIO, WHATSAPP } from '@/lib/catalogo';
 import { CDN, entornoYappy, yappyConfigurado } from '@/lib/yappy';
 import './tienda.css';
 
@@ -121,6 +121,10 @@ function Hoja({ className }: { className: string }) {
 export default function Tienda() {
   const disponibles = arboles.filter((a) => !a.vendido);
   const vendidos = arboles.filter((a) => a.vendido);
+  const portada = [
+    ...DESTACADOS.map((id) => disponibles.find((a) => a.id === id)).filter((a) => a !== undefined),
+    ...disponibles.filter((a) => !DESTACADOS.includes(a.id)),
+  ].slice(0, 3);
   const activo = yappyConfigurado();
   const cdn = CDN[entornoYappy()];
   const wa = (texto?: string) => `https://wa.me/${WHATSAPP}${texto ? `?text=${encodeURIComponent(texto)}` : ''}`;
@@ -303,7 +307,7 @@ export default function Tienda() {
             </div>
 
             <div className="t-grid">
-              {disponibles.slice(0, 3).map((a) => (
+              {portada.map((a) => (
                 <TarjetaArbol key={a.id} a={a} cdn={cdn} activo={activo} />
               ))}
             </div>

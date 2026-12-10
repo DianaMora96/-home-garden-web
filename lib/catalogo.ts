@@ -471,6 +471,9 @@ const alfabetico = (x: Arbol, y: Arbol) => x.nombre.localeCompare(y.nombre, 'es'
 /** Primero los árboles nuevos ("New") en orden alfabético; los anteriores quedan abajo, en el orden de la lista. */
 export const arboles: Arbol[] = [...listaArboles.filter((a) => a.nuevo).sort(alfabetico), ...listaArboles.filter((a) => !a.nuevo)];
 
+/** Los 3 árboles que se ven en la portada (por id), en este orden. */
+export const DESTACADOS = ['olivo-negro-210', 'terminalia-170', 'pittosporum-185'];
+
 export function formatoBalboas(monto: number): string {
   return `B/. ${monto.toLocaleString('es-PA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
