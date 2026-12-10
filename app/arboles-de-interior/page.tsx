@@ -31,7 +31,8 @@ export const metadata: Metadata = {
 
 export default function ArbolesDeInterior() {
   const disponibles = arboles.filter((a) => !a.vendido);
-  const vendidos = arboles.filter((a) => a.vendido);
+  const vendidos = arboles.filter((a) => a.vendido && !a.nuevo);
+  const enTienda = arboles.filter((a) => !a.vendido || a.nuevo);
   const activo = yappyConfigurado();
   const cdn = CDN[entornoYappy()];
   const wa = (texto: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
@@ -73,7 +74,7 @@ export default function ArbolesDeInterior() {
               <p className="t-medidas">Las medidas son de piso a punta, incluyendo el pote y sus raíces.</p>
             </div>
             <div className="t-grid">
-              {disponibles.map((a) => (
+              {enTienda.map((a) => (
                 <TarjetaArbol key={a.id} a={a} cdn={cdn} activo={activo} />
               ))}
             </div>

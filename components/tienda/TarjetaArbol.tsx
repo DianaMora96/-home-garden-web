@@ -1,12 +1,12 @@
 import type { Arbol } from '@/lib/catalogo';
-import { formatoBalboas } from '@/lib/catalogo';
+import { formatoBalboas, WHATSAPP } from '@/lib/catalogo';
 import CompraYappy from '@/components/tienda/CompraYappy';
 import FotoArbol from '@/components/tienda/FotoArbol';
 
 
 export function TarjetaArbol({ a, cdn, activo }: { a: Arbol; cdn: string; activo: boolean }) {
   return (
-    <article id={a.id} className="t-card">
+    <article id={a.id} className={a.vendido ? 't-card t-card-vendida' : 't-card'}>
       <div className="t-marco">
         {a.foto ? (
           <FotoArbol foto={a.foto} video={a.video} alt={`${a.nombre} de ${a.altura} m, árbol del vivero Home & Garden en Panamá`} />
@@ -16,7 +16,7 @@ export function TarjetaArbol({ a, cdn, activo }: { a: Arbol; cdn: string; activo
             <span>Foto pronto</span>
           </div>
         )}
-        {a.nuevo && <span className="t-nuevo">New</span>}
+        {a.vendido ? <span className="t-liston">¡Se fue a casa! 🌿</span> : a.nuevo && <span className="t-nuevo">New</span>}
         <span className="t-altura">
           <b>{a.altura} m</b> de alto
         </span>
@@ -40,7 +40,21 @@ export function TarjetaArbol({ a, cdn, activo }: { a: Arbol; cdn: string; activo
             </div>
           </dl>
         </details>
-        <CompraYappy arbol={a} cdn={cdn} activo={activo} />
+        {a.vendido ? (
+          <div className="t-vendida-aviso">
+            <p>{a.precio != null ? `Vendido en ${formatoBalboas(a.precio)}` : 'Vendido'}</p>
+            <a
+              className="t-btn t-btn-blanco"
+              href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hola Home & Garden, me gustaría un árbol parecido al ${a.nombre} de ${a.altura} m que se vendió.`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Quiero uno parecido
+            </a>
+          </div>
+        ) : (
+          <CompraYappy arbol={a} cdn={cdn} activo={activo} />
+        )}
       </div>
     </article>
   );
