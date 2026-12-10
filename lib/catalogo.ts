@@ -209,6 +209,7 @@ const listaArboles: Arbol[] = [
   {
     id: 'pittosporum-180-b',
     nuevo: true,
+    vendido: true,
     foto: '/tienda/pittosporum-180-b.jpg',
     video: '/tienda/videos/pittosporum-180-b.mp4',
     nombre: 'Pittosporum tobira',
