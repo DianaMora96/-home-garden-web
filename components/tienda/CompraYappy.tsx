@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Arbol } from '@/lib/catalogo';
 import { CreditCard, Landmark, MessageCircle, Smartphone } from 'lucide-react';
-import { ENTREGA, formatoBalboas, NOTA_ENTREGA, WHATSAPP } from '@/lib/catalogo';
+import { entregaPara, formatoBalboas, NOTA_ENTREGA, WHATSAPP } from '@/lib/catalogo';
 
 type BtnYappy = HTMLElement & {
   isButtonLoading?: boolean;
@@ -129,7 +129,7 @@ export default function CompraYappy({ arbol, cdn, activo }: { arbol: Arbol; cdn:
           </div>
           <div className="t-precio-sub">
             <span>Entrega</span>
-            <span>{formatoBalboas(ENTREGA)}</span>
+            <span>{formatoBalboas(entregaPara(precio))}</span>
           </div>
           <p className="t-precio-nota">{NOTA_ENTREGA}</p>
         </div>
