@@ -6,7 +6,7 @@ import { ArrowRight, CreditCard, Droplets, Gift, MessageCircle, RefreshCw, Spark
 import BotonWhatsApp from '@/components/tienda/BotonWhatsApp';
 import Barra from '@/components/tienda/Barra';
 import { TarjetaArbol, TarjetaVendido } from '@/components/tienda/TarjetaArbol';
-import { arboles, DESTACADOS, formatoBalboas, regalos, SITIO, WHATSAPP } from '@/lib/catalogo';
+import { arboles, DESTACADOS, ENTREGA, formatoBalboas, NOTA_ENTREGA, regalos, SITIO, WHATSAPP } from '@/lib/catalogo';
 import { CDN, entornoYappy, yappyConfigurado } from '@/lib/yappy';
 import './tienda.css';
 
@@ -103,7 +103,7 @@ const pasos = [
   {
     Icono: Truck,
     titulo: 'Te lo llevamos',
-    texto: 'Entregamos jueves o viernes. B/. 15 por árbol, zonas aplican.',
+    texto: `Entregamos jueves o viernes. ${formatoBalboas(ENTREGA)} por árbol. ${NOTA_ENTREGA}`,
   },
 ];
 
@@ -193,7 +193,7 @@ export default function Tienda() {
                   <RefreshCw size={14} strokeWidth={2.6} aria-hidden="true" /> <b>Nuevo lote</b> cada semana
                 </li>
                 <li>
-                  <b>B/. 15</b> entrega
+                  <b>{formatoBalboas(ENTREGA)}</b> entrega
                 </li>
                 <li>
                   <b>Jue · Vie</b> días de entrega
@@ -452,7 +452,7 @@ export default function Tienda() {
               </div>
               <div>
                 <b>Entrega a domicilio</b>
-                <span>Instalado y listo en tu espacio.</span>
+                <span>{formatoBalboas(ENTREGA)} por árbol. La instalación en pote de lujo se cotiza aparte.</span>
               </div>
               <div>
                 <b>Mantenimiento</b>
