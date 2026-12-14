@@ -129,7 +129,7 @@ export default function CompraYappy({ arbol, cdn, activo }: { arbol: Arbol; cdn:
           </div>
           <div className="t-precio-sub">
             <span>Entrega</span>
-            <span>{formatoBalboas(entregaPara(precio))}</span>
+            <span>{formatoBalboas(entregaPara(arbol.id))}</span>
           </div>
           <p className="t-precio-nota">{NOTA_ENTREGA}</p>
         </div>

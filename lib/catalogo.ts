@@ -21,12 +21,12 @@ export const ACH = {
 
 // Costo de entrega por árbol, en balboas. No se cobra en línea: se confirma
 // y paga al coordinar la entrega. No incluye instalación en pote de lujo.
-// Árboles de B/. 140 o menos: B/. 15. Los demás: B/. 25.
+// Todos los árboles: B/. 25. Solo los pequeños de ENTREGA_PEQUENOS: B/. 15.
 export const ENTREGA = 25;
 export const ENTREGA_ECONOMICA = 15;
-export const TOPE_ENTREGA_ECONOMICA = 140;
-export function entregaPara(precio: number): number {
-  return precio <= TOPE_ENTREGA_ECONOMICA ? ENTREGA_ECONOMICA : ENTREGA;
+const ENTREGA_PEQUENOS = ['arbusto-japones', 'ficus-145']; // Arbusto japonés, Ficus moclame
+export function entregaPara(arbolId: string): number {
+  return ENTREGA_PEQUENOS.includes(arbolId) ? ENTREGA_ECONOMICA : ENTREGA;
 }
 export const NOTA_ENTREGA = 'No incluye instalación en pote de lujo.';
 export const DIAS_ENTREGA = 'Entregamos únicamente jueves o viernes. Te avisamos antes de la visita.';
