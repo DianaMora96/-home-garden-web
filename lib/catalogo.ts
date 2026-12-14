@@ -4,6 +4,8 @@
 // Cuando una pieza se venda, ponle `vendido: true`: pasa a la sección
 // "Ya encontraron su hogar", sin botón de compra.
 // Con `nuevo: true` la pieza muestra la etiqueta "New" sobre la foto.
+// Con `recorte` (foto sin fondo en public/tienda/recortes/) el árbol aparece en
+// "Prueba el árbol en tu espacio" y su tarjeta muestra el botón para probarlo.
 
 export const WHATSAPP = '50764943951';
 
@@ -45,6 +47,8 @@ export type Arbol = {
   foto?: string;
   /** Video corto (siempre sin sonido) que se ve como segunda vista de la tarjeta. */
   video?: string;
+  /** Foto del árbol sin fondo (PNG/WebP transparente) para "Prueba el árbol en tu espacio". */
+  recorte?: string;
   /** Nota extra que se muestra en la tarjeta. */
   nota?: string;
 };
@@ -54,6 +58,7 @@ const listaArboles: Arbol[] = [
     id: 'olivo-negro-210',
     nuevo: true,
     foto: '/tienda/olivo-negro-210.jpg',
+    recorte: '/tienda/recortes/olivo-negro-210.webp',
     video: '/tienda/videos/olivo-negro-210.mp4',
     nombre: 'Olivo negro',
     altura: '2.10',
@@ -68,6 +73,7 @@ const listaArboles: Arbol[] = [
     id: 'ficus-lyrata-260',
     nuevo: true,
     foto: '/tienda/ficus-lyrata-260.jpg',
+    recorte: '/tienda/recortes/ficus-lyrata-260.webp',
     video: '/tienda/videos/ficus-lyrata-260.mp4',
     nombre: 'Ficus lyrata',
     latin: 'Ficus lyrata',
@@ -82,6 +88,7 @@ const listaArboles: Arbol[] = [
     id: 'helecho-245',
     nuevo: true,
     foto: '/tienda/helecho-245.jpg',
+    recorte: '/tienda/recortes/helecho-245.webp',
     nombre: 'Helecho japonés',
     altura: '2.45',
     etiqueta: 'Pote de 55 cm',
@@ -94,6 +101,7 @@ const listaArboles: Arbol[] = [
     id: 'dracaena-reflexa',
     nuevo: true,
     foto: '/tienda/dracaena-reflexa.jpg',
+    recorte: '/tienda/recortes/dracaena-reflexa.webp',
     nombre: 'Dracaena reflexa verde',
     latin: 'Dracaena reflexa',
     altura: '2.50',
@@ -107,6 +115,7 @@ const listaArboles: Arbol[] = [
     id: 'terminalia-170',
     nuevo: true,
     foto: '/tienda/terminalia-170.jpg',
+    recorte: '/tienda/recortes/terminalia-170.webp',
     video: '/tienda/videos/terminalia-170.mp4',
     nombre: 'Terminalia mantaly',
     latin: 'Terminalia mantaly',
@@ -121,6 +130,7 @@ const listaArboles: Arbol[] = [
     id: 'schefflera-hoja-gigante',
     nuevo: true,
     foto: '/tienda/schefflera-hoja-gigante.jpg',
+    recorte: '/tienda/recortes/schefflera-hoja-gigante.webp',
     video: '/tienda/videos/schefflera-hoja-gigante.mp4',
     nombre: 'Schefflera hoja gigante',
     altura: '2.60',
@@ -134,6 +144,7 @@ const listaArboles: Arbol[] = [
     id: 'ficus-audrey',
     nuevo: true,
     foto: '/tienda/ficus-audrey.jpg',
+    recorte: '/tienda/recortes/ficus-audrey.webp',
     video: '/tienda/videos/ficus-audrey.mp4',
     nombre: 'Ficus Audrey',
     latin: 'Ficus benghalensis',
@@ -148,6 +159,7 @@ const listaArboles: Arbol[] = [
     id: 'ficus-triangularis',
     nuevo: true,
     foto: '/tienda/ficus-triangularis.jpg',
+    recorte: '/tienda/recortes/ficus-triangularis.webp',
     video: '/tienda/videos/ficus-triangularis.mp4',
     nombre: 'Ficus triangularis',
     latin: 'Ficus triangularis',
@@ -162,6 +174,7 @@ const listaArboles: Arbol[] = [
     id: 'alii-210',
     nuevo: true,
     foto: '/tienda/alii-210.jpg',
+    recorte: '/tienda/recortes/alii-210.webp',
     video: '/tienda/videos/alii-210.mp4',
     nombre: 'Ficus Alii',
     latin: 'Ficus maclellandii',
@@ -176,6 +189,7 @@ const listaArboles: Arbol[] = [
     id: 'helecho-200',
     nuevo: true,
     foto: '/tienda/helecho-200.jpg',
+    recorte: '/tienda/recortes/helecho-200.webp',
     video: '/tienda/videos/helecho-200.mp4',
     nombre: 'Helecho japonés',
     altura: '2.00',
@@ -189,6 +203,7 @@ const listaArboles: Arbol[] = [
     id: 'pittosporum-185',
     nuevo: true,
     foto: '/tienda/pittosporum-185.jpg',
+    recorte: '/tienda/recortes/pittosporum-185.webp',
     video: '/tienda/videos/pittosporum-185.mp4',
     nombre: 'Pittosporum tobira',
     latin: 'Pittosporum tobira',
@@ -203,6 +218,7 @@ const listaArboles: Arbol[] = [
     id: 'pittosporum-180',
     nuevo: true,
     foto: '/tienda/pittosporum-180.jpg',
+    recorte: '/tienda/recortes/pittosporum-180.webp',
     video: '/tienda/videos/pittosporum-180.mp4',
     nombre: 'Pittosporum tobira',
     latin: 'Pittosporum tobira',
@@ -232,6 +248,7 @@ const listaArboles: Arbol[] = [
     id: 'ficus-lyrata-bambino',
     nuevo: true,
     foto: '/tienda/ficus-lyrata-bambino.jpg',
+    recorte: '/tienda/recortes/ficus-lyrata-bambino.webp',
     video: '/tienda/videos/ficus-lyrata-bambino.mp4',
     nombre: 'Ficus lyrata bambino',
     latin: 'Ficus lyrata ‘Bambino’',
@@ -246,6 +263,7 @@ const listaArboles: Arbol[] = [
     id: 'mexicali-150',
     nuevo: true,
     foto: '/tienda/mexicali-150.jpg',
+    recorte: '/tienda/recortes/mexicali-150.webp',
     video: '/tienda/videos/mexicali-150.mp4',
     nombre: 'Ficus Mexicali',
     altura: '1.50',
@@ -259,6 +277,7 @@ const listaArboles: Arbol[] = [
     id: 'arbusto-japones',
     nuevo: true,
     foto: '/tienda/arbusto-japones.jpg',
+    recorte: '/tienda/recortes/arbusto-japones.webp',
     video: '/tienda/videos/arbusto-japones.mp4',
     nombre: 'Arbusto japonés',
     altura: '1.70',
@@ -272,6 +291,7 @@ const listaArboles: Arbol[] = [
     id: 'ficus-145',
     nuevo: true,
     foto: '/tienda/ficus-145.jpg',
+    recorte: '/tienda/recortes/ficus-145.webp',
     video: '/tienda/videos/ficus-145.mp4',
     nombre: 'Ficus moclame',
     latin: 'Ficus microcarpa ‘Moclame’',
@@ -285,6 +305,7 @@ const listaArboles: Arbol[] = [
   {
     id: 'jabuticaba',
     foto: '/tienda/jabuticaba.jpg',
+    recorte: '/tienda/recortes/jabuticaba.webp',
     nombre: 'Jabuticaba',
     latin: 'Plinia cauliflora',
     altura: '1.70',
@@ -297,6 +318,7 @@ const listaArboles: Arbol[] = [
   {
     id: 'benjamina',
     foto: '/tienda/ficus-benjamina-variegado.jpg',
+    recorte: '/tienda/recortes/benjamina.webp',
     nombre: 'Ficus benjamina variegado',
     latin: 'Ficus benjamina',
     altura: '1.70',
@@ -346,6 +368,7 @@ const listaArboles: Arbol[] = [
   {
     id: 'reina-3m',
     foto: '/tienda/reina-isabel-3m.jpg',
+    recorte: '/tienda/recortes/reina-3m.webp',
     nombre: 'Reina Isabel',
     altura: '3.00',
     etiqueta: 'Gran formato',
@@ -380,6 +403,7 @@ const listaArboles: Arbol[] = [
   {
     id: 'terminalia',
     foto: '/tienda/terminalia-mantaly.jpg',
+    recorte: '/tienda/recortes/terminalia.webp',
     nombre: 'Terminalia mantaly',
     latin: 'Terminalia mantaly',
     altura: '2.50',
@@ -416,6 +440,7 @@ const listaArboles: Arbol[] = [
   {
     id: 'pittosporum-variegado',
     foto: '/tienda/pittosporum-variegado.jpg',
+    recorte: '/tienda/recortes/pittosporum-variegado.webp',
     nombre: 'Pittosporum variegado',
     latin: 'Pittosporum tobira ‘Variegata’',
     altura: '1.70',
@@ -440,6 +465,7 @@ const listaArboles: Arbol[] = [
   {
     id: 'lorito',
     foto: '/tienda/arbol-lorito.jpg',
+    recorte: '/tienda/recortes/lorito.webp',
     nombre: 'Árbol lorito',
     altura: '2.00',
     etiqueta: 'Hoja de pluma',

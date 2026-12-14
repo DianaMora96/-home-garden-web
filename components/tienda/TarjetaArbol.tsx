@@ -2,6 +2,7 @@ import type { Arbol } from '@/lib/catalogo';
 import { formatoBalboas, WHATSAPP } from '@/lib/catalogo';
 import CompraYappy from '@/components/tienda/CompraYappy';
 import FotoArbol from '@/components/tienda/FotoArbol';
+import { Sofa } from 'lucide-react';
 
 
 export function TarjetaArbol({ a, cdn, activo }: { a: Arbol; cdn: string; activo: boolean }) {
@@ -27,6 +28,11 @@ export function TarjetaArbol({ a, cdn, activo }: { a: Arbol; cdn: string; activo
         {a.latin && <p className="t-latin">{a.latin}</p>}
         <p className="t-desc">{a.descripcion}</p>
         {a.nota && <p className="t-nota">{a.nota}</p>}
+        {a.recorte && !a.vendido && (
+          <a className="t-probar" href={`/prueba-en-tu-espacio?arbol=${a.id}`}>
+            <Sofa size={16} strokeWidth={2.5} aria-hidden="true" /> Pruébalo en tu espacio
+          </a>
+        )}
         <details className="t-detalles">
           <summary>Luz y riego</summary>
           <dl className="t-specs">

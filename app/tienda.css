@@ -385,3 +385,8 @@
 .t-vendida-aviso { display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 14px; }
 .t-vendida-aviso p { font-weight: 800; color: var(--forest); }
 .t-vendida-aviso .t-btn { justify-content: center; }
+
+/* Enlace a "Prueba el árbol en tu espacio" */
+.t-probar { display: inline-flex; align-items: center; gap: 0.45em; align-self: flex-start; padding: 0.45em 0.95em; border: var(--borde); border-radius: 999px; background: var(--cielo); color: var(--forest); font-weight: 800; font-size: 0.88rem; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
+.t-probar:hover, .t-probar:focus-visible { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--forest); outline: none; }
+.t-probar-banner { display: inline-flex; margin-top: 4px; }

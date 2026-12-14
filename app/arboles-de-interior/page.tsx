@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Bricolage_Grotesque, Nunito } from 'next/font/google';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Sofa } from 'lucide-react';
 import Barra, { TIENDA_CUANTO } from '@/components/tienda/Barra';
 import BotonWhatsApp from '@/components/tienda/BotonWhatsApp';
 import { TarjetaArbol, TarjetaVendido } from '@/components/tienda/TarjetaArbol';
@@ -72,6 +72,9 @@ export default function ArbolesDeInterior() {
               <h1>Árboles de interior</h1>
               <p>Los seleccionamos a mano, mes tras mes. Cada uno es una pieza única y muy diferente a los demás: el que elijas no lo va a tener nadie más. Todos necesitan un espacio con buena luz natural.</p>
               <p className="t-medidas">Las medidas son de piso a punta, incluyendo el pote y sus raíces.</p>
+              <Link className="t-probar t-probar-banner" href="/prueba-en-tu-espacio">
+                <Sofa size={16} strokeWidth={2.5} aria-hidden="true" /> Nuevo: prueba cualquier árbol en una foto de tu espacio
+              </Link>
             </div>
             <div className="t-grid">
               {enTienda.map((a) => (

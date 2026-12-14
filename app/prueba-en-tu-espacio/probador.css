@@ -1,0 +1,48 @@
+/* "Prueba el árbol en tu espacio" */
+.pr-pagina { padding-bottom: 70px; }
+.pr { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; margin-top: 28px; align-items: start; }
+.pr-escenario { position: sticky; top: 84px; }
+.pr-escena { position: relative; margin: 0 auto; overflow: hidden; border: var(--borde); border-radius: var(--r); box-shadow: var(--sombra); background: #222; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; scroll-margin-top: 84px; }
+.pr-escena:active { cursor: grabbing; }
+.pr-fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+.pr-arbol { position: absolute; transform: translate(-50%, -100%); pointer-events: none; }
+.pr-arbol img { position: relative; display: block; width: 100%; height: 100%; -webkit-user-drag: none; }
+.pr-sombra { position: absolute; left: 50%; bottom: 0; width: 64%; height: 9%; transform: translate(-50%, 50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0)); }
+
+.pr-vacio { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; width: 100%; aspect-ratio: 4 / 5; max-height: 70vh; padding: 28px; border: 2px dashed var(--forest); border-radius: var(--r); background: var(--mint); color: var(--forest); font: inherit; text-align: center; cursor: pointer; }
+.pr-vacio b { font-family: var(--t-display), Arial, sans-serif; font-size: 1.5rem; line-height: 1.1; max-width: 16em; }
+.pr-vacio > span:not(.t-btn):not(.pr-vacio-icono) { max-width: 24em; color: var(--ink-soft); }
+.pr-vacio .t-btn { margin-top: 8px; }
+.pr-vacio-icono { display: grid; place-items: center; width: 72px; height: 72px; border: var(--borde); border-radius: 50%; background: var(--sol); box-shadow: var(--sombra); }
+
+.pr-panel { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.pr-elegido { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; border: var(--borde); border-radius: var(--r); background: #fff; box-shadow: var(--sombra); }
+.pr-elegido h2 { font-size: 1.45rem; color: var(--forest); }
+.pr-elegido p { margin-top: 4px; }
+.pr-quiero { flex: none; padding: 0.7em 1.2em; }
+.pr-ayuda { font-weight: 700; }
+.pr-controles { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.pr-ctrl { display: inline-flex; align-items: center; justify-content: center; gap: 0.4em; min-width: 46px; height: 46px; padding: 0 12px; border: var(--borde); border-radius: 999px; background: #fff; color: var(--forest); font: inherit; font-weight: 800; cursor: pointer; }
+.pr-ctrl:hover, .pr-ctrl:focus-visible { background: var(--mint); outline: none; }
+.pr-guardar { padding: 0.7em 1.2em; }
+.pr-guardar:disabled { opacity: 0.7; cursor: progress; }
+.pr-pista { margin-top: 4px;  font-size: 0.9rem; color: var(--ink-soft); padding: 10px 14px; border-radius: 14px; background: var(--mint); }
+
+.pr-titulo-lista { font-size: 1.15rem; color: var(--forest); margin-top: 4px !important; }
+.pr-tira { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.pr-opcion { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px 10px; border: var(--borde); border-radius: 16px; background: #fff; color: var(--forest); font: inherit; cursor: pointer; text-align: center; transition: transform 0.15s, box-shadow 0.15s; }
+.pr-opcion:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--forest); }
+.pr-opcion[aria-pressed='true'] { background: var(--sol); box-shadow: 3px 3px 0 var(--forest); }
+.pr-opcion-foto { display: block; width: 100%; height: 96px; margin-bottom: 4px; }
+.pr-opcion-foto img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+.pr-opcion-nombre { font-weight: 800; font-size: 0.8rem; line-height: 1.15; }
+.pr-opcion-alto { font-size: 0.78rem; }
+.pr-privado { font-size: 0.82rem; color: var(--ink-soft); }
+
+@media (max-width: 860px) {
+  .pr { grid-template-columns: 1fr; gap: 18px; margin-top: 20px; }
+  .pr-escenario { position: static; }
+  .pr-escena { width: 100% !important; }
+  .pr-tira { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 4px 8px 2px; }
+  .pr-opcion { flex: 0 0 104px; scroll-snap-align: start; }
+}
