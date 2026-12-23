@@ -72,6 +72,7 @@ const listaArboles: Arbol[] = [
   {
     id: 'ficus-lyrata-260',
     nuevo: true,
+    vendido: true,
     foto: '/tienda/ficus-lyrata-260.jpg',
     recorte: '/tienda/recortes/ficus-lyrata-260.webp',
     video: '/tienda/videos/ficus-lyrata-260.mp4',
@@ -158,6 +159,7 @@ const listaArboles: Arbol[] = [
   {
     id: 'ficus-triangularis',
     nuevo: true,
+    vendido: true,
     foto: '/tienda/ficus-triangularis.jpg',
     recorte: '/tienda/recortes/ficus-triangularis.webp',
     video: '/tienda/videos/ficus-triangularis.mp4',
@@ -217,6 +219,7 @@ const listaArboles: Arbol[] = [
   {
     id: 'pittosporum-180',
     nuevo: true,
+    vendido: true,
     foto: '/tienda/pittosporum-180.jpg',
     recorte: '/tienda/recortes/pittosporum-180.webp',
     video: '/tienda/videos/pittosporum-180.mp4',
