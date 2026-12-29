@@ -390,3 +390,31 @@
 .t-probar { display: inline-flex; align-items: center; gap: 0.45em; align-self: flex-start; padding: 0.45em 0.95em; border: var(--borde); border-radius: 999px; background: var(--cielo); color: var(--forest); font-weight: 800; font-size: 0.88rem; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
 .t-probar:hover, .t-probar:focus-visible { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--forest); outline: none; }
 .t-probar-banner { display: inline-flex; margin-top: 4px; }
+
+/* Banner "10% por dejar tu correo": tarjeta abajo a la izquierda; en móvil, hoja desde abajo. */
+.t-oculto { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.t-oferta { position: fixed; z-index: 70; left: max(18px, env(safe-area-inset-left, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); width: min(380px, calc(100vw - 36px)); display: flex; flex-direction: column; gap: 12px; padding: 26px 22px 18px; background: var(--mint); border: var(--borde); border-radius: var(--r); box-shadow: 8px 8px 0 var(--forest); animation: t-oferta-entra 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.t-oferta h2 { font-size: 1.6rem; color: var(--forest); padding-right: 64px; }
+.t-oferta p { font-size: 0.95rem; color: var(--ink-soft); }
+.t-oferta-cerrar { position: absolute; top: 8px; right: 10px; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--forest); font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.t-oferta-cerrar:hover, .t-oferta-cerrar:focus-visible { background: rgba(18, 63, 36, 0.1); outline: none; }
+.t-oferta-sello { position: absolute; top: -22px; right: 44px; display: grid; place-items: center; align-content: center; width: 78px; height: 78px; border: var(--borde); border-radius: 50%; background: var(--coral); color: var(--forest); font-family: var(--t-display), sans-serif; line-height: 0.9; transform: rotate(10deg); box-shadow: var(--sombra); }
+.t-oferta-sello b { font-size: 1.55rem; font-weight: 800; }
+.t-oferta-sello span { font-size: 0.8rem; font-weight: 800; }
+.t-oferta-form { display: flex; flex-direction: column; gap: 10px; }
+.t-oferta-form input { width: 100%; padding: 0.8em 1.1em; border: var(--borde); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 1rem; }
+.t-oferta-form input:focus { outline: 3px solid var(--sol); outline-offset: 1px; }
+.t-oferta-form .t-btn { width: 100%; }
+.t-oferta-form .t-btn:disabled { opacity: 0.7; cursor: wait; }
+.t-oferta-error { color: #b3261e !important; font-weight: 700; }
+.t-oferta-no { align-self: center; border: 0; background: none; color: var(--ink-soft); font: inherit; font-size: 0.88rem; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 4px 8px; }
+.t-oferta-codigo { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0.7em 1em; border: 2px dashed var(--forest); border-radius: 16px; background: var(--sol); color: var(--forest); font-family: var(--t-display), sans-serif; font-size: 1.7rem; font-weight: 800; letter-spacing: 0.04em; cursor: pointer; }
+.t-oferta-codigo small { font-family: var(--t-body), sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0; }
+.t-oferta .t-btn-verde { width: 100%; }
+@keyframes t-oferta-entra { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  .t-oferta { left: 0; right: 0; bottom: 0; width: auto; border-radius: var(--r) var(--r) 0 0; border-bottom: 0; box-shadow: 0 -6px 0 var(--forest); padding: 26px max(20px, env(safe-area-inset-left, 0px)) max(18px, env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-oferta { animation: none; }
+}

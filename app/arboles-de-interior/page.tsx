@@ -4,6 +4,8 @@ import { Bricolage_Grotesque, Nunito } from 'next/font/google';
 import { ArrowLeft, ArrowRight, Sofa } from 'lucide-react';
 import Barra, { TIENDA_CUANTO } from '@/components/tienda/Barra';
 import BotonWhatsApp from '@/components/tienda/BotonWhatsApp';
+import BannerDescuento from '@/components/tienda/BannerDescuento';
+import { mostrarBannerDescuento } from '@/lib/suscriptores';
 import { TarjetaArbol, TarjetaVendido } from '@/components/tienda/TarjetaArbol';
 import { arboles, SITIO, WHATSAPP } from '@/lib/catalogo';
 import { CDN, entornoYappy, yappyConfigurado } from '@/lib/yappy';
@@ -130,6 +132,7 @@ export default function ArbolesDeInterior() {
         </div>
       </footer>
       <BotonWhatsApp />
+      {mostrarBannerDescuento() && <BannerDescuento />}
     </div>
   );
 }

@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { Bricolage_Grotesque, Nunito } from 'next/font/google';
 import { ArrowRight, CreditCard, Droplets, Gift, MessageCircle, RefreshCw, Sparkles, Sprout, Sun, TreePine, Truck, Wind } from 'lucide-react';
 import BotonWhatsApp from '@/components/tienda/BotonWhatsApp';
+import BannerDescuento from '@/components/tienda/BannerDescuento';
+import { mostrarBannerDescuento } from '@/lib/suscriptores';
 import Barra from '@/components/tienda/Barra';
 import { TarjetaArbol, TarjetaVendido } from '@/components/tienda/TarjetaArbol';
 import { arboles, DESTACADOS, plantas, ENTREGA, formatoBalboas, NOTA_ENTREGA, regalos, SITIO, WHATSAPP } from '@/lib/catalogo';
@@ -495,6 +497,7 @@ export default function Tienda() {
         </div>
       </footer>
       <BotonWhatsApp />
+      {mostrarBannerDescuento() && <BannerDescuento />}
     </div>
   );
 }
