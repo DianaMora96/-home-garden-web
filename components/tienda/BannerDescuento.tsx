@@ -120,7 +120,7 @@ export default function BannerDescuento() {
       {estado !== 'listo' ? (
         <>
           <h2 id="t-oferta-titulo">Llévate {porcentaje}% en tu primera compra</h2>
-          <p>Déjanos tu correo y te enviamos tu código de descuento. También te avisamos cuando lleguen árboles, plantas y potes nuevos.</p>
+          <p>Déjanos tu correo y recibe tu código de descuento. También te avisamos cuando lleguen árboles, plantas y potes nuevos.</p>
           <form className="t-oferta-form" onSubmit={enviar} noValidate>
             <label className="t-oculto" htmlFor="t-oferta-correo">
               Tu correo
