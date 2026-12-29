@@ -592,3 +592,7 @@ export const regalos: Regalo[] = [
     cuanto: 'https://cuanto.app/homeandgarden/p/8761fe',
   },
 ];
+
+// Banner "10% por dejar tu correo": el cliente deja su correo y recibe este código
+// para su primera compra. Cámbialo aquí si quieres otro código o porcentaje.
+export const DESCUENTO_BIENVENIDA = { codigo: 'BIENVENIDA10', porcentaje: 10 };
