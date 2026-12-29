@@ -41,6 +41,8 @@ export type Arbol = {
   etiqueta: string;
   descripcion: string;
   riego: string;
+  /** Luz que necesita; si falta, la tarjeta dice "Muy luminosa, luz natural abundante". */
+  luz?: string;
   precio: number | null;
   vendido?: boolean;
   nuevo?: boolean;
@@ -508,6 +510,29 @@ const alfabetico = (x: Arbol, y: Arbol) => x.nombre.localeCompare(y.nombre, 'es'
 
 /** Primero los árboles nuevos ("New") en orden alfabético; los anteriores quedan abajo, en el orden de la lista. */
 export const arboles: Arbol[] = [...listaArboles.filter((a) => a.nuevo).sort(alfabetico), ...listaArboles.filter((a) => !a.nuevo)];
+
+// Sección "Piezas únicas · Plantas de interior" (palmas y plantas que no son
+// árboles). Mismos campos que un árbol; salen en su propia sección de la portada.
+export const plantas: Arbol[] = [
+  {
+    id: 'palma-raphis-180',
+    nuevo: true,
+    foto: '/tienda/palma-raphis-180.jpg',
+    recorte: '/tienda/recortes/palma-raphis-180.webp',
+    nombre: 'Palma raphis',
+    latin: 'Rhapis excelsa',
+    altura: '1.80',
+    etiqueta: 'Pote de 45 cm',
+    descripcion:
+      'Varios tallos que sostienen hojas en abanico de un verde intenso. Frondosa y elegante, se adapta a casi cualquier rincón, con mucha o muy poca luz.',
+    luz: 'Se adapta a todo: desde mucha luz hasta muy poca iluminación',
+    riego: 'Moderado, cuando el sustrato esté seco',
+    precio: 185,
+  },
+];
+
+// Todo lo que se puede comprar en línea (árboles + plantas).
+export const todasLasPiezas: Arbol[] = [...arboles, ...plantas];
 
 /** Los 3 árboles que se ven en la portada (por id), en este orden. */
 export const DESTACADOS = ['olivo-negro-210', 'terminalia-170', 'pittosporum-185'];

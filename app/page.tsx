@@ -6,7 +6,7 @@ import { ArrowRight, CreditCard, Droplets, Gift, MessageCircle, RefreshCw, Spark
 import BotonWhatsApp from '@/components/tienda/BotonWhatsApp';
 import Barra from '@/components/tienda/Barra';
 import { TarjetaArbol, TarjetaVendido } from '@/components/tienda/TarjetaArbol';
-import { arboles, DESTACADOS, ENTREGA, formatoBalboas, NOTA_ENTREGA, regalos, SITIO, WHATSAPP } from '@/lib/catalogo';
+import { arboles, DESTACADOS, plantas, ENTREGA, formatoBalboas, NOTA_ENTREGA, regalos, SITIO, WHATSAPP } from '@/lib/catalogo';
 import { CDN, entornoYappy, yappyConfigurado } from '@/lib/yappy';
 import './tienda.css';
 
@@ -320,6 +320,23 @@ export default function Tienda() {
             )}
           </div>
         </section>
+
+        {plantas.length > 0 && (
+          <section className="t-coleccion t-plantas" id="plantas-de-interior">
+            <div className="t-wrap">
+              <div className="t-seccion-head">
+                <span className="t-chip">Piezas únicas</span>
+                <h2>Plantas de interior</h2>
+                <p>Palmas y plantas grandes que escogemos una por una. Igual que los árboles, cada pieza es única: cuando se va, no se repite.</p>
+              </div>
+              <div className="t-grid">
+                {plantas.map((a) => (
+                  <TarjetaArbol key={a.id} a={a} cdn={cdn} activo={activo} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {vendidos.length > 0 && (
           <section className="t-vendidos" id="vendidos">
