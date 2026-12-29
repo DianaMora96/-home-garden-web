@@ -524,8 +524,8 @@ export const plantas: Arbol[] = [
     altura: '1.80',
     etiqueta: 'Pote de 45 cm',
     descripcion:
-      'Varios tallos que sostienen hojas en abanico de un verde intenso. Frondosa y elegante, ideal para salas, oficinas y rincones con poca luz.',
-    luz: 'Va muy bien en lugares con poca o casi nada de iluminación',
+      'Varios tallos que sostienen hojas en abanico de un verde intenso. Frondosa y elegante, se adapta a casi cualquier rincón, con mucha o muy poca luz.',
+    luz: 'Se adapta a todo: desde mucha luz hasta muy poca iluminación',
     riego: 'Moderado, cuando el sustrato esté seco',
     precio: 185,
   },
