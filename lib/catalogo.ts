@@ -562,7 +562,7 @@ export const regalos: Regalo[] = [
   {
     id: 'potho-variegado',
     nombre: 'Potho variegado',
-    descripcion: 'Pequeño y fácil: aguanta luz baja o alta. El regalo perfecto para el escritorio.',
+    descripcion: 'Pequeño y fácil: aguanta luz baja o alta. Perfecto para el escritorio.',
     precio: 5.95,
     foto: 'https://images.cuanto.app/?url=https://cuanto-products.nyc3.digitaloceanspaces.com/208040c6-a072-4b3e-8515-b0f4475404aa&w=800&h=800&output=jpg',
     cuanto: 'https://cuanto.app/homeandgarden/p/80eb11',
@@ -586,7 +586,7 @@ export const regalos: Regalo[] = [
   {
     id: 'philodendron-congo-rojo',
     nombre: 'Philodendron Congo Rojo',
-    descripcion: 'Hojas grandes con tonos rojizos: el color perfecto para Navidad.',
+    descripcion: 'Hojas grandes con tonos rojizos: un toque de color para cualquier espacio.',
     precio: 25,
     foto: 'https://images.cuanto.app/?url=https://cuanto-products.nyc3.digitaloceanspaces.com/2926d66c-9045-4702-82b2-0208072ad1d0&w=800&h=800&output=jpg',
     cuanto: 'https://cuanto.app/homeandgarden/p/8761fe',

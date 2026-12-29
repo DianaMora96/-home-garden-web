@@ -4,10 +4,12 @@ import { WHATSAPP } from '@/lib/catalogo';
 
 export const TIENDA_CUANTO = 'https://cuanto.app/homeandgarden';
 
-const enlaces = [
-  { href: '/#regalos', texto: 'Regalos', clase: 't-barra-regalos', icono: true },
+type Enlace = { href: string; texto: string; externo?: boolean; clase?: string; icono?: boolean };
+
+const enlaces: Enlace[] = [
   { href: '/arboles-de-interior', texto: 'Árboles de interior' },
-  { href: TIENDA_CUANTO, texto: 'Plantas de interior', externo: true },
+  { href: '/#plantas-de-interior', texto: 'Plantas de interior' },
+  { href: '/#mas-plantas', texto: 'Más plantas' },
   { href: '/portafolio', texto: 'Portafolio' },
   { href: '/#como-comprar', texto: 'Cómo comprar' },
 ];
