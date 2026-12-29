@@ -33,8 +33,9 @@ export default function BannerDescuento() {
   const [correo, setCorreo] = useState('');
   const [error, setError] = useState('');
   const [copiado, setCopiado] = useState(false);
+  const [respuesta, setRespuesta] = useState<{ enviado?: boolean; yaEstaba?: boolean; codigo?: string }>({});
   const input = useRef<HTMLInputElement>(null);
-  const { codigo, porcentaje } = DESCUENTO_BIENVENIDA;
+  const { porcentaje } = DESCUENTO_BIENVENIDA;
 
   useEffect(() => {
     if (yaLoVio()) return;
@@ -80,8 +81,9 @@ export default function BannerDescuento() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ correo, pagina: pathname, empresa }),
       });
-      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      const data = (await res.json().catch(() => ({}))) as { error?: string; enviado?: boolean; yaEstaba?: boolean; codigo?: string };
       if (!res.ok) throw new Error(data.error || 'No pudimos guardar tu correo. Intenta de nuevo.');
+      setRespuesta(data);
       recordar({ suscrito: true });
       setEstado('listo');
     } catch (err) {
@@ -93,7 +95,7 @@ export default function BannerDescuento() {
 
   async function copiar() {
     try {
-      await navigator.clipboard.writeText(codigo);
+      await navigator.clipboard.writeText(respuesta.codigo || '');
       setCopiado(true);
       window.setTimeout(() => setCopiado(false), 2000);
     } catch {}
@@ -101,7 +103,9 @@ export default function BannerDescuento() {
 
   if (estado === 'oculto') return null;
 
-  const textoWa = `Hola Home & Garden, quiero usar mi código ${codigo} del ${porcentaje}% en mi primera compra.`;
+  const textoWa = respuesta.codigo
+    ? `Hola Home & Garden, quiero usar mi código ${respuesta.codigo} del ${porcentaje}% en mi primera compra.`
+    : `Hola Home & Garden, quiero usar mi código del ${porcentaje}% en mi primera compra.`;
 
   return (
     <aside className="t-oferta" role="dialog" aria-labelledby="t-oferta-titulo" aria-live="polite">
@@ -116,7 +120,7 @@ export default function BannerDescuento() {
       {estado !== 'listo' ? (
         <>
           <h2 id="t-oferta-titulo">Llévate {porcentaje}% en tu primera compra</h2>
-          <p>Déjanos tu correo y te damos tu código de descuento. También te avisamos cuando lleguen árboles, plantas y potes nuevos.</p>
+          <p>Déjanos tu correo y te enviamos tu código de descuento. También te avisamos cuando lleguen árboles, plantas y potes nuevos.</p>
           <form className="t-oferta-form" onSubmit={enviar} noValidate>
             <label className="t-oculto" htmlFor="t-oferta-correo">
               Tu correo
@@ -142,11 +146,29 @@ export default function BannerDescuento() {
             No, gracias
           </button>
         </>
+      ) : respuesta.enviado ? (
+        <>
+          <h2 id="t-oferta-titulo">¡Listo! Revisa tu correo 💌</h2>
+          <p>
+            {respuesta.yaEstaba
+              ? `Este correo ya estaba registrado: busca nuestro mensaje "Tu código de ${porcentaje}% de descuento" en tu bandeja.`
+              : `Te enviamos tu código de ${porcentaje}% a ${correo}. Si no lo ves en unos minutos, revisa en Promociones o Spam.`}
+          </p>
+          <p>Escríbenos por WhatsApp con tu código antes de pagar y te aplicamos el descuento en tu primera compra.</p>
+          <a
+            className="t-btn t-btn-verde"
+            href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(textoWa)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Escribir por WhatsApp
+          </a>
+        </>
       ) : (
         <>
           <h2 id="t-oferta-titulo">¡Listo! Este es tu código 🌿</h2>
-          <button type="button" className="t-oferta-codigo" onClick={copiar} aria-label={`Copiar código ${codigo}`}>
-            {codigo}
+          <button type="button" className="t-oferta-codigo" onClick={copiar} aria-label={`Copiar código ${respuesta.codigo}`}>
+            {respuesta.codigo}
             <small>{copiado ? '¡Copiado!' : 'Toca para copiar'}</small>
           </button>
           <p>Escríbenos por WhatsApp con tu código antes de pagar y te aplicamos el {porcentaje}% en tu primera compra.</p>

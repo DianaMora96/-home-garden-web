@@ -1,11 +1,16 @@
 import { DESCUENTO_BIENVENIDA } from '@/lib/catalogo';
+import { agregarALista, brevoConfigurado, enviarCodigo } from '@/lib/brevo';
 import { correoValido, guardarSuscriptor, suscriptoresConfigurado } from '@/lib/suscriptores';
 
+// Respuesta al navegador:
+// - { enviado: true }            el código se mandó a su correo (no se muestra en pantalla)
+// - { enviado: false, codigo }   no hay envío de correos configurado: se muestra en pantalla
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => ({}))) as { correo?: string; pagina?: string; empresa?: string };
+  const { codigo } = DESCUENTO_BIENVENIDA;
 
   // Campo trampa para robots: una persona nunca lo llena.
-  if (body.empresa) return Response.json({ ok: true, codigo: DESCUENTO_BIENVENIDA.codigo });
+  if (body.empresa) return Response.json({ ok: true, enviado: true });
 
   const correo = String(body.correo || '').trim().toLowerCase();
   if (!correoValido(correo)) {
@@ -13,18 +18,35 @@ export async function POST(request: Request) {
   }
   const pagina = String(body.pagina || '/').slice(0, 120);
 
-  if (!suscriptoresConfigurado()) {
-    // Vista previa sin base de datos: queda solo en los logs de Vercel.
+  let nuevo = true;
+  if (suscriptoresConfigurado()) {
+    try {
+      nuevo = await guardarSuscriptor({ correo, codigo, pagina });
+    } catch (e) {
+      console.error(`[suscriptor] no se pudo guardar ${correo}:`, e);
+      return Response.json({ error: 'No pudimos guardar tu correo. Intenta de nuevo en un momento.' }, { status: 502 });
+    }
+  } else {
     console.log(`[suscriptor] (sin base de datos) ${correo} desde ${pagina}`);
-    return Response.json({ ok: true, codigo: DESCUENTO_BIENVENIDA.codigo });
   }
 
+  if (!brevoConfigurado()) return Response.json({ ok: true, enviado: false, codigo });
+
+  // Si ya estaba, no le mandamos otro correo (evita que alguien llene buzones ajenos).
+  if (!nuevo) return Response.json({ ok: true, enviado: true, yaEstaba: true });
+
   try {
-    await guardarSuscriptor({ correo, codigo: DESCUENTO_BIENVENIDA.codigo, pagina });
-    console.log(`[suscriptor] ${correo} desde ${pagina}`);
-    return Response.json({ ok: true, codigo: DESCUENTO_BIENVENIDA.codigo });
+    await agregarALista(correo);
   } catch (e) {
-    console.error(`[suscriptor] no se pudo guardar ${correo}:`, e);
-    return Response.json({ error: 'No pudimos guardar tu correo. Intenta de nuevo en un momento.' }, { status: 502 });
+    console.error(`[brevo] no se pudo agregar ${correo} a la lista:`, e);
+  }
+  try {
+    await enviarCodigo(correo);
+    console.log(`[suscriptor] ${correo} desde ${pagina}: código enviado`);
+    return Response.json({ ok: true, enviado: true });
+  } catch (e) {
+    // Si el correo falla, que el cliente no se quede sin su código.
+    console.error(`[brevo] no se pudo enviar el código a ${correo}:`, e);
+    return Response.json({ ok: true, enviado: false, codigo });
   }
 }

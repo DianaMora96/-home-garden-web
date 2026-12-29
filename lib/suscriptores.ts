@@ -15,7 +15,8 @@ export function correoValido(correo: string) {
   return correo.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo);
 }
 
-export async function guardarSuscriptor(datos: { correo: string; codigo: string; pagina: string }) {
+// Devuelve true si el correo es nuevo y false si ya estaba guardado.
+export async function guardarSuscriptor(datos: { correo: string; codigo: string; pagina: string }): Promise<boolean> {
   const url = process.env.SUPABASE_URL!.replace(/\/$/, '');
   const key = process.env.SUPABASE_ANON_KEY!;
   const res = await fetch(`${url}/rest/v1/suscriptores_web`, {
@@ -30,7 +31,7 @@ export async function guardarSuscriptor(datos: { correo: string; codigo: string;
     cache: 'no-store',
   });
   // 409 = el correo ya estaba guardado; no es error, solo no se repite.
-  if (!res.ok && res.status !== 409) {
-    throw new Error(`Supabase respondió ${res.status}: ${await res.text()}`);
-  }
+  if (res.status === 409) return false;
+  if (!res.ok) throw new Error(`Supabase respondió ${res.status}: ${await res.text()}`);
+  return true;
 }
