@@ -12,6 +12,10 @@ create table if not exists public.suscriptores_web (
 
 alter table public.suscriptores_web enable row level security;
 
+-- Permisos de la tabla (los proyectos nuevos de Supabase no los dan solos).
+grant insert on public.suscriptores_web to anon;
+grant select, update on public.suscriptores_web to authenticated;
+
 -- La página web (sin iniciar sesión) solo puede AGREGAR correos, nunca verlos.
 create policy "La web puede agregar suscriptores"
   on public.suscriptores_web for insert

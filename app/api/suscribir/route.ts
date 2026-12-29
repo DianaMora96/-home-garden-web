@@ -23,8 +23,10 @@ export async function POST(request: Request) {
     try {
       nuevo = await guardarSuscriptor({ correo, codigo, pagina });
     } catch (e) {
-      console.error(`[suscriptor] no se pudo guardar ${correo}:`, e);
-      return Response.json({ error: 'No pudimos guardar tu correo. Intenta de nuevo en un momento.' }, { status: 502 });
+      // El cliente igual recibe su código; el correo queda en los logs de Vercel
+      // para no perderlo.
+      console.error(`[suscriptor] NO GUARDADO ${correo} desde ${pagina}:`, e);
+      return Response.json({ ok: true, enviado: false, codigo });
     }
   } else {
     console.log(`[suscriptor] (sin base de datos) ${correo} desde ${pagina}`);
