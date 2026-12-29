@@ -5,7 +5,7 @@ import { ArrowLeft } from 'lucide-react';
 import Barra from '@/components/tienda/Barra';
 import BotonWhatsApp from '@/components/tienda/BotonWhatsApp';
 import Probador, { type ArbolProbador } from '@/components/tienda/Probador';
-import { arboles } from '@/lib/catalogo';
+import { todasLasPiezas } from '@/lib/catalogo';
 import '../tienda.css';
 import './probador.css';
 
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 
 export default async function PruebaEnTuEspacio({ searchParams }: { searchParams: Promise<{ arbol?: string | string[] }> }) {
   const { arbol } = await searchParams;
-  const lista: ArbolProbador[] = arboles
+  const lista: ArbolProbador[] = todasLasPiezas
     .filter((a) => !a.vendido && a.recorte)
     .map((a) => ({ id: a.id, nombre: a.nombre, altura: a.altura, precio: a.precio, recorte: a.recorte! }));
 

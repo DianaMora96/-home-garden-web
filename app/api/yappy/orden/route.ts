@@ -1,4 +1,4 @@
-import { arboles } from '@/lib/catalogo';
+import { todasLasPiezas } from '@/lib/catalogo';
 import { crearOrden, nuevoOrderId, yappyConfigurado } from '@/lib/yappy';
 
 export async function POST(request: Request) {
@@ -7,7 +7,7 @@ export async function POST(request: Request) {
   }
 
   const { arbolId, telefono } = (await request.json().catch(() => ({}))) as { arbolId?: string; telefono?: string };
-  const arbol = arboles.find((a) => a.id === arbolId);
+  const arbol = todasLasPiezas.find((a) => a.id === arbolId);
   if (!arbol || arbol.precio == null || arbol.vendido) {
     return Response.json({ error: 'Esta pieza no está disponible para pago en línea.' }, { status: 400 });
   }
