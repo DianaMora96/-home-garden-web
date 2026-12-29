@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Bricolage_Grotesque, Nunito } from 'next/font/google';
-import { ArrowRight, CreditCard, Droplets, Gift, MessageCircle, RefreshCw, Sparkles, Sprout, Sun, TreePine, Truck, Wind } from 'lucide-react';
+import { ArrowRight, CreditCard, Droplets, MessageCircle, RefreshCw, Sparkles, Sprout, Sun, TreePine, Truck, Wind } from 'lucide-react';
 import BotonWhatsApp from '@/components/tienda/BotonWhatsApp';
 import Barra from '@/components/tienda/Barra';
 import { TarjetaArbol, TarjetaVendido } from '@/components/tienda/TarjetaArbol';
@@ -16,7 +16,7 @@ const body = Nunito({ subsets: ['latin'], weight: ['400', '600', '700', '800'], 
 export const metadata: Metadata = {
   title: { absolute: 'Vivero de árboles, palmas y plantas de interior en Panamá | Home & Garden' },
   description:
-    'Vivero de árboles, palmas y plantas de interior en Panamá. Árboles únicos escogidos a mano, nuevo lote cada semana y regalos de Navidad desde B/. 5.95. Paga con Yappy, ACH o tarjeta y te lo llevamos a domicilio.',
+    'Vivero de árboles, palmas y plantas de interior en Panamá. Árboles únicos escogidos a mano, nuevo lote cada semana y plantas de interior desde B/. 5.95. Paga con Yappy, ACH o tarjeta y te lo llevamos a domicilio.',
   keywords: [
     'vivero de árboles',
     'vivero de árboles Panamá',
@@ -24,7 +24,6 @@ export const metadata: Metadata = {
     'árboles de interior Panamá',
     'plantas de interior Panamá',
     'palmas Panamá',
-    'regalos de Navidad plantas Panamá',
     'comprar árboles Panamá',
     'árboles a domicilio',
     'potes de lujo Panamá',
@@ -227,56 +226,6 @@ export default function Tienda() {
           </div>
         </div>
 
-        {regalos.length > 0 && (
-          <section className="t-regalos" id="regalos">
-            <div className="t-wrap">
-              <div className="t-seccion-head t-centro">
-                <span className="t-chip t-chip-coral">
-                  <Gift size={14} strokeWidth={2.5} aria-hidden="true" /> Navidad · Secret Santa
-                </span>
-                <h2>Regala una planta, desde {formatoBalboas(Math.min(...regalos.map((g) => g.precio)))}</h2>
-                <p>Regalitos verdes para el amigo secreto, la oficina o la familia. Elige el tuyo y cómpralo en línea en nuestra tienda. Aceptamos Yappy, ACH, Visa o Mastercard.</p>
-              </div>
-              <div className="t-regalos-grid">
-                {regalos.map((g) => (
-                  <article key={g.id} id={g.id} className="t-regalo">
-                    <div className="t-marco">
-                      {g.foto ? (
-                        <img className="t-foto" src={g.foto} alt={`${g.nombre}, planta para regalar de Home & Garden`} loading="lazy" />
-                      ) : (
-                        <div className="t-ph">
-                          <img src="/brand/HG-icono-color.svg" alt="" />
-                          <span>Foto pronto</span>
-                        </div>
-                      )}
-                      <span className="t-regalo-precio">{formatoBalboas(g.precio)}</span>
-                      {g.agotado && <span className="t-sello">Agotado</span>}
-                    </div>
-                    <div className="t-regalo-info">
-                      <h3>{g.nombre}</h3>
-                      <p>{g.descripcion}</p>
-                      {!g.agotado &&
-                        (g.cuanto ? (
-                          <a className="t-btn t-btn-verde t-regalo-btn" href={g.cuanto} target="_blank" rel="noopener noreferrer">
-                            Comprar <ArrowRight size={17} strokeWidth={2.5} aria-hidden="true" />
-                          </a>
-                        ) : (
-                          <a
-                            className="t-btn t-btn-verde t-regalo-btn"
-                            href={wa(`Hola Home & Garden, quiero regalar la ${g.nombre} (${formatoBalboas(g.precio)}) que vi en la página web.`)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <MessageCircle size={18} strokeWidth={2.5} aria-hidden="true" /> Pedir
-                          </a>
-                        ))}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
 
         <section className="t-pasos" id="como-comprar">
           <div className="t-wrap">
@@ -321,12 +270,13 @@ export default function Tienda() {
           </div>
         </section>
 
+
         {plantas.length > 0 && (
           <section className="t-coleccion t-plantas" id="plantas-de-interior">
             <div className="t-wrap">
               <div className="t-seccion-head">
                 <span className="t-chip">Piezas únicas</span>
-                <h2>Plantas de interior</h2>
+                <h2>Palmas y plantas grandes</h2>
                 <p>Palmas y plantas grandes que escogemos una por una. Igual que los árboles, cada pieza es única: cuando se va, no se repite.</p>
               </div>
               <div className="t-grid">
@@ -337,6 +287,68 @@ export default function Tienda() {
             </div>
           </section>
         )}
+
+        {regalos.length > 0 && (
+          <section className="t-regalos" id="mas-plantas">
+            <div className="t-wrap">
+              <div className="t-seccion-head t-centro">
+                <span className="t-chip t-chip-coral">Catálogo en línea</span>
+                <h2>Plantas pequeñas</h2>
+                <p>Plantas más pequeñas para tu casa, oficina o escritorio, desde {formatoBalboas(Math.min(...regalos.map((g) => g.precio)))}. Cómpralas en línea en nuestro catálogo. Aceptamos Yappy, ACH, Visa o Mastercard.</p>
+              </div>
+              <div className="t-regalos-grid">
+                {regalos.map((g) => (
+                  <article key={g.id} id={g.id} className="t-regalo">
+                    <div className="t-marco">
+                      {g.foto ? (
+                        <img className="t-foto" src={g.foto} alt={`${g.nombre}, planta de interior de Home & Garden`} loading="lazy" />
+                      ) : (
+                        <div className="t-ph">
+                          <img src="/brand/HG-icono-color.svg" alt="" />
+                          <span>Foto pronto</span>
+                        </div>
+                      )}
+                      <span className="t-regalo-precio">{formatoBalboas(g.precio)}</span>
+                      {g.agotado && <span className="t-sello">Agotado</span>}
+                    </div>
+                    <div className="t-regalo-info">
+                      <h3>{g.nombre}</h3>
+                      <p>{g.descripcion}</p>
+                      {!g.agotado &&
+                        (g.cuanto ? (
+                          <a className="t-btn t-btn-verde t-regalo-btn" href={g.cuanto} target="_blank" rel="noopener noreferrer">
+                            Comprar <ArrowRight size={17} strokeWidth={2.5} aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <a
+                            className="t-btn t-btn-verde t-regalo-btn"
+                            href={wa(`Hola Home & Garden, quiero la ${g.nombre} (${formatoBalboas(g.precio)}) que vi en la página web.`)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <MessageCircle size={18} strokeWidth={2.5} aria-hidden="true" /> Pedir
+                          </a>
+                        ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        <section className="t-mas" aria-label="Tienda de plantas en Cuanto">
+          <a className="t-wrap t-mas-in" href="https://cuanto.app/homeandgarden" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span className="t-chip t-chip-sol">Catálogo completo</span>
+              <h2>Ver todas las plantas</h2>
+              <p>Palmas, plantas de interior y más de nuestro vivero, listas para enviar a tu hogar.</p>
+            </div>
+            <span className="t-btn t-btn-sol">
+              Ir a la tienda <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
+            </span>
+          </a>
+        </section>
 
         {vendidos.length > 0 && (
           <section className="t-vendidos" id="vendidos">
@@ -368,18 +380,7 @@ export default function Tienda() {
           </section>
         )}
 
-        <section className="t-mas" aria-label="Tienda de plantas en Cuanto">
-          <a className="t-wrap t-mas-in" href="https://cuanto.app/homeandgarden" target="_blank" rel="noopener noreferrer">
-            <div>
-              <span className="t-chip t-chip-sol">¿Buscas algo más pequeño?</span>
-              <h2>Compra más plantas aquí</h2>
-              <p>Palmas, plantas de interior y más de nuestro vivero, listas para enviar a tu hogar.</p>
-            </div>
-            <span className="t-btn t-btn-sol">
-              Ir a la tienda <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
-            </span>
-          </a>
-        </section>
+
 
         <section className="t-potes" id="potes">
           <div className="t-wrap">
