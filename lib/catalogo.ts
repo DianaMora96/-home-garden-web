@@ -41,6 +41,8 @@ export type Arbol = {
   etiqueta: string;
   descripcion: string;
   riego: string;
+  /** Luz que necesita; si falta, la tarjeta dice "Muy luminosa, luz natural abundante". */
+  luz?: string;
   precio: number | null;
   vendido?: boolean;
   nuevo?: boolean;
@@ -522,8 +524,9 @@ export const plantas: Arbol[] = [
     altura: '1.80',
     etiqueta: 'Pote de 45 cm',
     descripcion:
-      'Varios tallos que sostienen hojas en abanico de un verde intenso. Frondosa y elegante, ideal para salas, oficinas y esquinas con buena luz.',
-    riego: 'Moderado, con la tierra apenas húmeda',
+      'Varios tallos que sostienen hojas en abanico de un verde intenso. Frondosa y elegante, ideal para salas, oficinas y rincones con poca luz.',
+    luz: 'Va muy bien en lugares con poca o casi nada de iluminación',
+    riego: 'Moderado, cuando el sustrato esté seco',
     precio: 185,
   },
 ];

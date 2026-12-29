@@ -38,7 +38,7 @@ export function TarjetaArbol({ a, cdn, activo }: { a: Arbol; cdn: string; activo
           <dl className="t-specs">
             <div>
               <dt>Luz</dt>
-              <dd>Muy luminosa, luz natural abundante</dd>
+              <dd>{a.luz ?? 'Muy luminosa, luz natural abundante'}</dd>
             </div>
             <div>
               <dt>Riego</dt>
