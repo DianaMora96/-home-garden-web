@@ -23,7 +23,9 @@ export async function guardarSuscriptor(datos: { correo: string; codigo: string;
     method: 'POST',
     headers: {
       apikey: key,
-      Authorization: `Bearer ${key}`,
+      // La clave "anon" antigua es un JWT y va también como Bearer; la nueva
+      // "publishable" (sb_publishable_...) va solo en apikey.
+      ...(key.startsWith('eyJ') ? { Authorization: `Bearer ${key}` } : {}),
       'Content-Type': 'application/json',
       Prefer: 'return=minimal',
     },
