@@ -270,42 +270,13 @@ export default function Tienda() {
           </div>
         </section>
 
-        {vendidos.length > 0 && (
-          <section className="t-vendidos" id="vendidos">
-            <div className="t-wrap">
-              <div className="t-seccion-head">
-                <span className="t-chip t-chip-coral">Vendidos</span>
-                <h2>Ya encontraron su hogar</h2>
-                <p>Cada pieza es única y no se repite. ¿Te gustó alguna? Escríbenos y buscamos una parecida en el vivero.</p>
-              </div>
-              <div className="t-vendidos-grid">
-                {vendidos.slice(0, 3).map((a) => (
-                  <TarjetaVendido key={a.id} a={a} />
-                ))}
-              </div>
-              <a
-                className="t-btn t-btn-verde t-vendidos-cta"
-                href={wa('Hola Home & Garden, me gustaría un árbol similar a uno de los vendidos en la tienda.')}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Quiero uno parecido <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
-              </a>
-              {vendidos.length > 3 && (
-                <Link className="t-btn t-btn-blanco t-vendidos-cta" href="/arboles-de-interior#vendidos">
-                  Ver más vendidos
-                </Link>
-              )}
-            </div>
-          </section>
-        )}
 
         {plantas.length > 0 && (
           <section className="t-coleccion t-plantas" id="plantas-de-interior">
             <div className="t-wrap">
               <div className="t-seccion-head">
                 <span className="t-chip">Piezas únicas</span>
-                <h2>Plantas de interior</h2>
+                <h2>Palmas y plantas grandes</h2>
                 <p>Palmas y plantas grandes que escogemos una por una. Igual que los árboles, cada pieza es única: cuando se va, no se repite.</p>
               </div>
               <div className="t-grid">
@@ -322,7 +293,7 @@ export default function Tienda() {
             <div className="t-wrap">
               <div className="t-seccion-head t-centro">
                 <span className="t-chip t-chip-coral">Catálogo en línea</span>
-                <h2>Más plantas de interior</h2>
+                <h2>Plantas pequeñas</h2>
                 <p>Plantas más pequeñas para tu casa, oficina o escritorio, desde {formatoBalboas(Math.min(...regalos.map((g) => g.precio)))}. Cómpralas en línea en nuestro catálogo. Aceptamos Yappy, ACH, Visa o Mastercard.</p>
               </div>
               <div className="t-regalos-grid">
@@ -362,6 +333,36 @@ export default function Tienda() {
                   </article>
                 ))}
               </div>
+            </div>
+          </section>
+        )}
+
+        {vendidos.length > 0 && (
+          <section className="t-vendidos" id="vendidos">
+            <div className="t-wrap">
+              <div className="t-seccion-head">
+                <span className="t-chip t-chip-coral">Vendidos</span>
+                <h2>Ya encontraron su hogar</h2>
+                <p>Cada pieza es única y no se repite. ¿Te gustó alguna? Escríbenos y buscamos una parecida en el vivero.</p>
+              </div>
+              <div className="t-vendidos-grid">
+                {vendidos.slice(0, 3).map((a) => (
+                  <TarjetaVendido key={a.id} a={a} />
+                ))}
+              </div>
+              <a
+                className="t-btn t-btn-verde t-vendidos-cta"
+                href={wa('Hola Home & Garden, me gustaría un árbol similar a uno de los vendidos en la tienda.')}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Quiero uno parecido <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
+              </a>
+              {vendidos.length > 3 && (
+                <Link className="t-btn t-btn-blanco t-vendidos-cta" href="/arboles-de-interior#vendidos">
+                  Ver más vendidos
+                </Link>
+              )}
             </div>
           </section>
         )}

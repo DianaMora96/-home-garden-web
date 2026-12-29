@@ -8,8 +8,8 @@ type Enlace = { href: string; texto: string; externo?: boolean; clase?: string; 
 
 const enlaces: Enlace[] = [
   { href: '/arboles-de-interior', texto: 'Árboles de interior' },
-  { href: '/#plantas-de-interior', texto: 'Plantas de interior' },
-  { href: '/#mas-plantas', texto: 'Más plantas' },
+  { href: '/#plantas-de-interior', texto: 'Plantas grandes' },
+  { href: '/#mas-plantas', texto: 'Plantas pequeñas' },
   { href: '/portafolio', texto: 'Portafolio' },
   { href: '/#como-comprar', texto: 'Cómo comprar' },
 ];
