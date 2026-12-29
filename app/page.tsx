@@ -337,6 +337,19 @@ export default function Tienda() {
           </section>
         )}
 
+        <section className="t-mas" aria-label="Tienda de plantas en Cuanto">
+          <a className="t-wrap t-mas-in" href="https://cuanto.app/homeandgarden" target="_blank" rel="noopener noreferrer">
+            <div>
+              <span className="t-chip t-chip-sol">Catálogo completo</span>
+              <h2>Ver todas las plantas</h2>
+              <p>Palmas, plantas de interior y más de nuestro vivero, listas para enviar a tu hogar.</p>
+            </div>
+            <span className="t-btn t-btn-sol">
+              Ir a la tienda <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
+            </span>
+          </a>
+        </section>
+
         {vendidos.length > 0 && (
           <section className="t-vendidos" id="vendidos">
             <div className="t-wrap">
@@ -368,18 +381,6 @@ export default function Tienda() {
         )}
 
 
-        <section className="t-mas" aria-label="Tienda de plantas en Cuanto">
-          <a className="t-wrap t-mas-in" href="https://cuanto.app/homeandgarden" target="_blank" rel="noopener noreferrer">
-            <div>
-              <span className="t-chip t-chip-sol">Catálogo completo</span>
-              <h2>Ver todas las plantas</h2>
-              <p>Palmas, plantas de interior y más de nuestro vivero, listas para enviar a tu hogar.</p>
-            </div>
-            <span className="t-btn t-btn-sol">
-              Ir a la tienda <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
-            </span>
-          </a>
-        </section>
 
         <section className="t-potes" id="potes">
           <div className="t-wrap">
