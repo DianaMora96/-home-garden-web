@@ -11,8 +11,8 @@ export const CONSEJOS = [
     texto: 'Es normal que pierda algunas hojas al cambiar de espacio. Evita moverlo de lugar mientras se adapta.',
   },
   {
-    titulo: 'Nada de agua en el plato',
-    texto: 'Si el pote tiene plato, bótale el agua que quede ahí después de regar.',
+    titulo: 'Sin agua de más en el plato',
+    texto: 'Si el pote tiene plato, asegúrate de que no quede agua en exceso ahí después de regar.',
   },
   {
     titulo: '¿Tu pote no tiene hueco de drenaje?',
@@ -29,5 +29,9 @@ export const CONSEJOS = [
   {
     titulo: 'Gíralo de vez en cuando',
     texto: 'Dale un cuarto de vuelta al pote cada dos o tres semanas para que crezca parejo hacia la luz.',
+  },
+  {
+    titulo: 'Con el tiempo lo vas a conocer',
+    texto: 'Tras unas semanas con tu árbol vas a conocerlo y entender lo que necesita. Cada uno es distinto: obsérvalo y te irá diciendo.',
   },
 ];
