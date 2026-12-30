@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import PieDePagina from '@/components/tienda/PieDePagina';
 import Link from 'next/link';
 import { Bricolage_Grotesque, Nunito } from 'next/font/google';
 import { ArrowLeft } from 'lucide-react';
@@ -53,12 +54,7 @@ export default async function PruebaEnTuEspacio({ searchParams }: { searchParams
           </div>
         </section>
       </main>
-      <footer className="t-pie">
-        <div className="t-wrap t-pie-in">
-          <img src="/brand/HG-logo-horizontal-blanco.svg" alt="Home & Garden, vivero y paisajismo" />
-          <p>© {new Date().getFullYear()} Home & Garden Panamá · Pagos seguros con Yappy, ACH y tarjeta</p>
-        </div>
-      </footer>
+      <PieDePagina />
       <BotonWhatsApp />
     </div>
   );

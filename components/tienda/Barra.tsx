@@ -6,7 +6,7 @@ export const TIENDA_CUANTO = 'https://cuanto.app/homeandgarden';
 
 type Enlace = { href: string; texto: string; externo?: boolean; clase?: string; icono?: boolean };
 
-const enlaces: Enlace[] = [
+export const enlaces: Enlace[] = [
   { href: '/arboles-de-interior', texto: 'Árboles de interior' },
   { href: '/#plantas-de-interior', texto: 'Plantas grandes' },
   { href: '/#mas-plantas', texto: 'Plantas pequeñas' },

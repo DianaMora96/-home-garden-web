@@ -547,3 +547,19 @@
 .t-filtro[aria-pressed='true'] { background: var(--forest); color: #fff; }
 .t-filtro-select { padding: 8px 14px; border: 2px solid var(--forest); border-radius: 999px; background: #fff; color: var(--forest); font: inherit; font-weight: 700; font-size: 0.9rem; }
 .t-filtros-vacio { margin-top: 32px; font-weight: 700; color: var(--ink-soft); }
+
+/* Pie de página con ubicación */
+.t-pie-cols { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1fr; gap: 36px; padding-top: 56px; padding-bottom: 36px; border-bottom: 1px solid rgba(185, 211, 168, 0.25); }
+.t-pie-marca img { height: 40px; width: auto; }
+.t-pie-marca p { margin-top: 16px; max-width: 300px; line-height: 1.5; }
+.t-pie h3 { color: #ffd447; font-size: 1.05rem; margin-bottom: 14px; }
+.t-pie ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.t-pie a { color: #e8f3df; text-decoration: none; font-weight: 700; }
+.t-pie a:hover { text-decoration: underline; }
+.t-pie-dato { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; line-height: 1.45; }
+.t-pie-dato svg { flex: none; margin-top: 2px; color: #8fd07a; }
+.t-pie-mapas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.t-pie a.t-pie-mapa { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; background: #ffd447; color: #123f24; font-weight: 800; font-size: 0.9rem; }
+.t-pie a.t-pie-mapa:hover { text-decoration: none; filter: brightness(1.05); }
+@media (max-width: 900px) { .t-pie-cols { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .t-pie-cols { grid-template-columns: 1fr; gap: 28px; padding-top: 44px; } }
