@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Bricolage_Grotesque, Nunito } from 'next/font/google';
-import { Droplets, MessageCircle, Sun } from 'lucide-react';
+import { CalendarCheck, Droplets, MessageCircle, Sun } from 'lucide-react';
 import { WHATSAPP } from '@/lib/catalogo';
 import { CANTIDAD_AGUA, CONSEJOS, LUZ, RIEGO } from '@/lib/cuidados';
 import '../tienda.css';
@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 // que va con la entrega (ver /cuidados/tarjetas). No cambiar esta dirección:
 // ya está impresa en las tarjetas.
 export default function Cuidados() {
+  const mantenimiento = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola Home & Garden, quiero agendar el mantenimiento mensual de mi árbol.')}`;
   const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola Home & Garden, tengo una pregunta sobre el cuidado de mi árbol.')}`;
 
   return (
@@ -69,6 +70,14 @@ export default function Cuidados() {
             <p>Escríbenos y te ayudamos. Si puedes, mándanos una foto de cómo se ve.</p>
             <a className="t-btn t-btn-verde t-btn-grande" href={wa} target="_blank" rel="noopener noreferrer">
               <MessageCircle size={20} strokeWidth={2.5} aria-hidden="true" /> Escríbenos por WhatsApp
+            </a>
+          </section>
+
+          <section className="t-cui-mant">
+            <h2>¿Prefieres que lo cuidemos nosotros?</h2>
+            <p>Te visitamos una vez al mes para revisar tu árbol y dejarlo feliz.</p>
+            <a className="t-btn t-btn-sol t-btn-grande" href={mantenimiento} target="_blank" rel="noopener noreferrer">
+              <CalendarCheck size={20} strokeWidth={2.5} aria-hidden="true" /> Agendar mantenimiento mensual
             </a>
           </section>
 
