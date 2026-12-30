@@ -44,10 +44,10 @@ export const UBICACION = {
 // Garantía de entrega: cubre solo daños del transporte, no el cuidado en casa.
 export const GARANTIA = {
   titulo: 'Garantía de entrega',
-  resumen: 'Tu árbol llega sano. Si algo le pasa en el camino, lo resolvemos.',
+  resumen: 'Tu árbol o planta llega en buen estado. Si algo le pasa en el camino, lo resolvemos.',
   pasos: [
     'Revísalo con nosotros en el momento de la entrega.',
-    'Si notas un daño del transporte (ramas quebradas, pote roto o una plaga visible), mándanos fotos por WhatsApp dentro de las primeras 24 horas.',
+    'Si notas un daño del transporte (ramas u hojas quebradas, pote roto o una plaga visible), mándanos fotos por WhatsApp dentro de las primeras 24 horas.',
     'Lo reparamos o lo cambiamos por una pieza de valor similar.',
   ],
   noCubre:
