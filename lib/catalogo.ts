@@ -53,12 +53,6 @@ export type Arbol = {
   recorte?: string;
   /** Nota extra que se muestra en la tarjeta. */
   nota?: string;
-  /**
-   * Cuántos árboles más, muy parecidos a este, hay en el vivero sin publicar.
-   * La tarjeta muestra "Hay N más muy parecidos" con un botón para pedir fotos
-   * por WhatsApp (también cuando este ya se vendió).
-   */
-  parecidos?: number;
 };
 
 const listaArboles: Arbol[] = [

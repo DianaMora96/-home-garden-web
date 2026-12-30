@@ -419,12 +419,7 @@
   .t-oferta { animation: none; }
 }
 
-/* "Hay N más muy parecidos" (campo `parecidos` del catálogo) */
-.t-parecidos { display: flex; flex-direction: column; gap: 2px; padding: 0.65em 0.9em; border: 2px dashed var(--leaf); border-radius: 14px; background: var(--mint); color: var(--forest); text-decoration: none; font-size: 0.9rem; transition: background 0.15s; }
-.t-parecidos b { font-weight: 800; }
-.t-parecidos span { color: var(--leaf); font-weight: 700; text-decoration: underline; }
-.t-parecidos:hover, .t-parecidos:focus-visible { background: #d4efbd; outline: none; }
-.t-parecidos-vendido { font-weight: 800; color: var(--leaf) !important; }
+/* Botón "Avísame si llega uno parecido" en los vendidos antiguos */
 .t-vendido-parecidos { align-self: flex-start; margin-top: 4px; padding: 0.3em 0.7em; border: 2px solid var(--forest); border-radius: 999px; background: var(--mint); color: var(--forest); font-size: 0.8rem; font-weight: 800; text-decoration: none; }
 .t-vendido-parecidos:hover { background: var(--sol); }
 
