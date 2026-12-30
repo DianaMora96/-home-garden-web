@@ -4,6 +4,10 @@ import CompraYappy from '@/components/tienda/CompraYappy';
 import FotoArbol from '@/components/tienda/FotoArbol';
 import { Sofa } from 'lucide-react';
 
+const wa = (texto: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+
+const textoAviso = (a: Arbol) =>
+  `Hola Home & Garden, vi el ${a.nombre} de ${a.altura} m que ya se fue a casa. ¿Me avisan si llega uno parecido?`;
 
 export function TarjetaArbol({ a, cdn, activo }: { a: Arbol; cdn: string; activo: boolean }) {
   return (
@@ -49,13 +53,8 @@ export function TarjetaArbol({ a, cdn, activo }: { a: Arbol; cdn: string; activo
         {a.vendido ? (
           <div className="t-vendida-aviso">
             <p>{a.precio != null ? `Vendido en ${formatoBalboas(a.precio)}` : 'Vendido'}</p>
-            <a
-              className="t-btn t-btn-blanco"
-              href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hola Home & Garden, me gustaría un árbol parecido al ${a.nombre} de ${a.altura} m que se vendió.`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Quiero uno parecido
+            <a className="t-btn t-btn-blanco" href={wa(textoAviso(a))} target="_blank" rel="noopener noreferrer">
+              Avísame si llega uno parecido
             </a>
           </div>
         ) : (
@@ -84,6 +83,9 @@ export function TarjetaVendido({ a }: { a: Arbol }) {
         {a.altura} m · {a.etiqueta}
       </p>
       {a.precio != null && <p className="t-vendido-precio">Vendido en {formatoBalboas(a.precio)}</p>}
+      <a className="t-vendido-parecidos" href={wa(textoAviso(a))} target="_blank" rel="noopener noreferrer">
+        Avísame si llega uno parecido
+      </a>
     </article>
   );
 }
