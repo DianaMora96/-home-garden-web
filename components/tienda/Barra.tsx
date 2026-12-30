@@ -12,6 +12,7 @@ const enlaces: Enlace[] = [
   { href: '/#mas-plantas', texto: 'Plantas pequeñas' },
   { href: '/portafolio', texto: 'Portafolio' },
   { href: '/#como-comprar', texto: 'Cómo comprar' },
+  { href: '/cuidados', texto: 'Cuidados de árboles' },
 ];
 
 /** Barra de arriba de la tienda: enlaces a cada sección y, en el celular, un menú desplegable. */

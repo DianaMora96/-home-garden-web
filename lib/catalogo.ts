@@ -101,20 +101,6 @@ const listaArboles: Arbol[] = [
     precio: 265,
   },
   {
-    id: 'dracaena-reflexa',
-    nuevo: true,
-    foto: '/tienda/dracaena-reflexa.jpg',
-    recorte: '/tienda/recortes/dracaena-reflexa.webp',
-    nombre: 'Dracaena reflexa verde',
-    latin: 'Dracaena reflexa',
-    altura: '2.50',
-    etiqueta: 'Varios tallos',
-    descripcion:
-      'También llamada plomel. Tallos múltiples cubiertos de hojas finas en espiral: frondosa, tropical y con mucha presencia.',
-    riego: 'Moderado, cuando la superficie de la tierra esté seca',
-    precio: 260,
-  },
-  {
     id: 'terminalia-170',
     nuevo: true,
     foto: '/tienda/terminalia-170.jpg',
@@ -277,20 +263,6 @@ const listaArboles: Arbol[] = [
       'Copa amplia y frondosa de hoja alargada y brillante. Llena de verde un rincón luminoso.',
     riego: 'Moderado, cuando la superficie de la tierra esté seca',
     precio: 165,
-  },
-  {
-    id: 'arbusto-japones',
-    nuevo: true,
-    foto: '/tienda/arbusto-japones.jpg',
-    recorte: '/tienda/recortes/arbusto-japones.webp',
-    video: '/tienda/videos/arbusto-japones.mp4',
-    nombre: 'Arbusto japonés',
-    altura: '1.70',
-    etiqueta: 'Hoja menuda',
-    descripcion:
-      'Ramas finas cubiertas de hojitas redondeadas y flores amarillas muy sutiles. Ligero y delicado, ideal para balcones y rincones con buena luz.',
-    riego: 'Moderado, cuando la superficie de la tierra esté seca',
-    precio: 85,
   },
   {
     id: 'ficus-145',
@@ -528,6 +500,34 @@ export const plantas: Arbol[] = [
     luz: 'Se adapta a todo: desde mucha luz hasta muy poca iluminación',
     riego: 'Moderado, cuando el sustrato esté seco',
     precio: 185,
+  },
+  {
+    id: 'arbusto-japones',
+    nuevo: true,
+    foto: '/tienda/arbusto-japones.jpg',
+    recorte: '/tienda/recortes/arbusto-japones.webp',
+    video: '/tienda/videos/arbusto-japones.mp4',
+    nombre: 'Arbusto japonés',
+    altura: '1.70',
+    etiqueta: 'Hoja menuda',
+    descripcion:
+      'Ramas finas cubiertas de hojitas redondeadas y flores amarillas muy sutiles. Ligero y delicado, ideal para balcones y rincones con buena luz.',
+    riego: 'Moderado, cuando la superficie de la tierra esté seca',
+    precio: 85,
+  },
+  {
+    id: 'dracaena-reflexa',
+    nuevo: true,
+    foto: '/tienda/dracaena-reflexa.jpg',
+    recorte: '/tienda/recortes/dracaena-reflexa.webp',
+    nombre: 'Dracaena reflexa verde',
+    latin: 'Dracaena reflexa',
+    altura: '2.50',
+    etiqueta: 'Varios tallos',
+    descripcion:
+      'También llamada plomel. Tallos múltiples cubiertos de hojas finas en espiral: frondosa, tropical y con mucha presencia.',
+    riego: 'Moderado, cuando la superficie de la tierra esté seca',
+    precio: 260,
   },
 ];
 

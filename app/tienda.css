@@ -50,7 +50,7 @@
 .t-barra-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 10px; padding-bottom: 10px; }
 .t-barra-logo { height: 40px; width: auto; display: block; }
 .t-barra-nav { display: flex; align-items: center; gap: 6px; font-size: 0.95rem; font-weight: 700; }
-.t-barra-nav a { color: var(--forest); text-decoration: none; padding: 0.45em 0.8em; border-radius: 999px; transition: background 0.15s; }
+.t-barra-nav a { white-space: nowrap; color: var(--forest); text-decoration: none; padding: 0.45em 0.8em; border-radius: 999px; transition: background 0.15s; }
 .t-barra-nav a:hover { background: var(--mint); }
 .t-barra-nav .t-barra-cat, .t-barra-nav .t-barra-wa { border: var(--borde); font-weight: 800; margin-left: 4px; }
 .t-barra-nav .t-barra-cat { background: var(--sol); }
@@ -370,7 +370,7 @@
 .t-menu summary::-webkit-details-marker { display: none; }
 .t-menu-lista { position: absolute; right: 0; top: calc(100% + 10px); display: flex; flex-direction: column; min-width: 220px; padding: 8px; border: var(--borde); border-radius: 18px; background: #fff; box-shadow: var(--sombra); }
 .t-menu-lista a { padding: 0.7em 0.9em; border-radius: 12px; font-size: 1rem; }
-@media (max-width: 1000px) {
+@media (max-width: 1320px) {
   .t-barra-nav .t-barra-link { display: none; }
   .t-menu { display: block; }
 }
