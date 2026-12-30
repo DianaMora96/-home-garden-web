@@ -75,7 +75,8 @@ export default function Cuidados() {
 
           <section className="t-cui-mant">
             <h2>¿Prefieres que lo cuidemos nosotros?</h2>
-            <p>Te visitamos una vez al mes para revisar tu árbol y dejarlo feliz.</p>
+            <p>Te visitamos una vez al mes para revisar tu árbol, abonarlo, fumigarlo y abrillantar sus hojas.</p>
+            <p className="t-cui-precio">Desde B/. 45 al mes</p>
             <a className="t-btn t-btn-sol t-btn-grande" href={mantenimiento} target="_blank" rel="noopener noreferrer">
               <CalendarCheck size={20} strokeWidth={2.5} aria-hidden="true" /> Agendar mantenimiento mensual
             </a>
