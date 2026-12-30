@@ -4,8 +4,9 @@ import { Bricolage_Grotesque, Nunito } from 'next/font/google';
 import { ArrowLeft } from 'lucide-react';
 import Barra from '@/components/tienda/Barra';
 import BotonWhatsApp from '@/components/tienda/BotonWhatsApp';
-import Quiz, { type PiezaQuiz } from '@/components/tienda/Quiz';
-import { type Arbol, todasLasPiezas, WHATSAPP } from '@/lib/catalogo';
+import Quiz from '@/components/tienda/Quiz';
+import { piezasQuiz } from '@/lib/quiz';
+import { WHATSAPP } from '@/lib/catalogo';
 import '../tienda.css';
 
 const display = Bricolage_Grotesque({ subsets: ['latin'], weight: ['600', '700', '800'], variable: '--t-display' });
@@ -20,27 +21,8 @@ export const metadata: Metadata = {
   openGraph: { title: '¿Qué árbol va con tu espacio?', description: descripcion, url: '/que-arbol-va-conmigo', siteName: 'Home & Garden Panamá', locale: 'es_PA', type: 'website' },
 };
 
-// Estilo de cada pieza para el quiz, a partir del catálogo.
-function estilo(a: Arbol): PiezaQuiz['estilo'] {
-  if (/helecho|palma|dracaena|lorito/.test(a.id)) return 'tropical';
-  if (/grande|aterciopelada|triangular|alargada|compacto|densa|ficus de copa|gran formato/i.test(a.etiqueta)) return 'grande';
-  return 'fina';
-}
-
 export default function QueArbolVaConmigo() {
-  const lista: PiezaQuiz[] = todasLasPiezas
-    .filter((a) => !a.vendido)
-    .map((a) => ({
-      id: a.id,
-      nombre: a.nombre,
-      altura: Number(a.altura),
-      foto: a.foto,
-      precio: a.precio,
-      estilo: estilo(a),
-      aguaFrecuente: /constante|frecuente/i.test(a.riego),
-      pocaLuz: /poca/i.test(a.luz ?? ''),
-      probar: Boolean(a.recorte),
-    }));
+  const lista = piezasQuiz();
 
   return (
     <div className={`tienda ${display.variable} ${body.variable}`}>

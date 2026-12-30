@@ -465,3 +465,4 @@
   .t-quiz-caja { animation: none; }
 }
 .t-quiz-link { background: var(--sol); }
+.t-quiz-nota { font-size: 0.85rem !important; color: var(--ink-soft); }

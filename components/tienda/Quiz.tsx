@@ -3,18 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, RotateCcw, Sofa } from 'lucide-react';
+import { type PiezaQuiz, recomendar } from '@/lib/quiz';
 
-export type PiezaQuiz = {
-  id: string;
-  nombre: string;
-  altura: number;
-  foto?: string;
-  precio: number | null;
-  estilo: 'fina' | 'grande' | 'tropical';
-  aguaFrecuente: boolean;
-  pocaLuz: boolean;
-  probar: boolean;
-};
 
 type Opcion = { valor: string; emoji: string; titulo: string; texto: string };
 type Pregunta = { clave: 'luz' | 'alto' | 'estilo' | 'agua'; titulo: string; opciones: Opcion[] };
@@ -64,27 +54,6 @@ const RESULTADO: Record<string, { titulo: string; texto: string }> = {
   tropical: { titulo: 'Tu espacio tiene alma tropical 🌴', texto: 'Mucho verde, frondoso y fresco, como estar de vacaciones.' },
 };
 
-function recomendar(lista: PiezaQuiz[], r: Record<string, string>) {
-  const max = Number(r.alto);
-  let candidatos = lista.filter((p) => p.altura <= max + 0.05);
-  if (candidatos.length < 3) candidatos = [...lista].sort((a, b) => a.altura - b.altura).slice(0, 6);
-  const puntos = (p: PiezaQuiz) => {
-    let s = 0;
-    if (p.estilo === r.estilo) s += 3;
-    if (r.agua === 'mucho' && p.aguaFrecuente) s += 1;
-    if (r.agua === 'poco' && !p.aguaFrecuente) s += 1;
-    if (r.luz === 'poca') s += p.pocaLuz ? 4 : -2;
-    // En espacios grandes preferimos los más altos; en los chicos, los que llenan sin pasarse.
-    s += max > 3 ? p.altura / 2 : p.altura / 10;
-    return s;
-  };
-  return candidatos
-    .map((p) => ({ p, s: puntos(p) }))
-    .sort((a, b) => b.s - a.s)
-    .slice(0, 3)
-    .map((x) => x.p);
-}
-
 export default function Quiz({ lista, whatsapp }: { lista: PiezaQuiz[]; whatsapp: string }) {
   const [paso, setPaso] = useState(0);
   const [resp, setResp] = useState<Record<string, string>>({});
@@ -132,18 +101,29 @@ export default function Quiz({ lista, whatsapp }: { lista: PiezaQuiz[]; whatsapp
   }
 
   const top = recomendar(lista, resp);
-  const res = RESULTADO[resp.estilo] ?? RESULTADO.fina;
+  const res = !top.length
+    ? { titulo: 'Tu espacio es especial 🌱', texto: 'Necesita un árbol escogido a mano para él.' }
+    : top[0].estilo === resp.estilo
+      ? RESULTADO[resp.estilo]
+      : { titulo: 'Estos van perfecto con tu espacio 🌳', texto: 'Cumplen con la luz, el tamaño y el riego que nos contaste.' };
   const nombres = top.map((p) => `${p.nombre} ${p.altura.toFixed(2)} m`).join(', ');
-  const wa = `https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hola Home & Garden, hice el quiz y me salieron: ${nombres}. ¿Me ayudan a elegir?`)}`;
+  const luzTxt = { mucha: 'mucha luz', media: 'bastante luz', poca: 'poca luz' }[resp.luz] ?? '';
+  const wa = `https://wa.me/${whatsapp}?text=${encodeURIComponent(
+    top.length
+      ? `Hola Home & Garden, hice el quiz (${luzTxt}) y me salieron: ${nombres}. ¿Me confirman cuál va mejor en mi espacio?`
+      : `Hola Home & Garden, hice el quiz (${luzTxt}) y no me salió ningún árbol. ¿Me ayudan a buscar uno para mi espacio?`,
+  )}`;
 
   return (
     <div className="t-quiz-caja t-quiz-res" key="res">
       <span className="t-chip t-chip-sol">Tu resultado ✨</span>
       <h2>{res.titulo}</h2>
       <p>{res.texto}</p>
-      {resp.luz === 'poca' && !top.some((p) => p.pocaLuz) && (
-        <p className="t-quiz-aviso">Ojo: casi todos nuestros árboles necesitan buena luz natural. Escríbenos y te decimos cuál aguanta mejor tu rincón.</p>
-      )}
+      {top.length === 0 ? (
+        <p className="t-quiz-aviso">
+          Hoy no tenemos en la tienda un árbol que cumpla con todo lo que nos contaste. Escríbenos y te buscamos uno en el vivero que sí funcione en tu espacio.
+        </p>
+      ) : (
       <div className="t-quiz-top">
         {top.map((p, i) => (
           <article key={p.id} className="t-quiz-arbol">
@@ -164,6 +144,10 @@ export default function Quiz({ lista, whatsapp }: { lista: PiezaQuiz[]; whatsapp
           </article>
         ))}
       </div>
+      )}
+      <p className="t-quiz-nota">
+        Es una recomendación según lo que nos contaste. Antes de comprar, escríbenos por WhatsApp y te confirmamos que el árbol va bien en tu espacio.
+      </p>
       <div className="t-quiz-final">
         <a className="t-btn t-btn-verde" href={wa} target="_blank" rel="noopener noreferrer">
           Ayúdenme a elegir por WhatsApp
