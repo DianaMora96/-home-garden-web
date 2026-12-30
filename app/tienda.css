@@ -418,3 +418,71 @@
 @media (prefers-reduced-motion: reduce) {
   .t-oferta { animation: none; }
 }
+
+/* "Hay N más muy parecidos" (campo `parecidos` del catálogo) */
+.t-parecidos { display: flex; flex-direction: column; gap: 2px; padding: 0.65em 0.9em; border: 2px dashed var(--leaf); border-radius: 14px; background: var(--mint); color: var(--forest); text-decoration: none; font-size: 0.9rem; transition: background 0.15s; }
+.t-parecidos b { font-weight: 800; }
+.t-parecidos span { color: var(--leaf); font-weight: 700; text-decoration: underline; }
+.t-parecidos:hover, .t-parecidos:focus-visible { background: #d4efbd; outline: none; }
+.t-parecidos-vendido { font-weight: 800; color: var(--leaf) !important; }
+.t-vendido-parecidos { align-self: flex-start; margin-top: 4px; padding: 0.3em 0.7em; border: 2px solid var(--forest); border-radius: 999px; background: var(--mint); color: var(--forest); font-size: 0.8rem; font-weight: 800; text-decoration: none; }
+.t-vendido-parecidos:hover { background: var(--sol); }
+
+/* Página de cuidados de cada árbol (/cuidados/<id>), pensada para el celular */
+.t-cui { padding: 20px 0 48px; }
+.t-cui-wrap { max-width: 640px; margin: 0 auto; padding: 0 20px; display: flex; flex-direction: column; gap: 22px; }
+.t-cui-logo img { height: 38px; width: auto; display: block; }
+.t-cui-head { display: grid; grid-template-columns: 140px 1fr; gap: 18px; align-items: center; }
+.t-cui-foto { aspect-ratio: 4 / 5; border: var(--borde); border-radius: 20px; overflow: hidden; box-shadow: var(--sombra); background: #fff; }
+.t-cui-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.t-cui-head > div { display: flex; flex-direction: column; gap: 8px; }
+.t-cui-head h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); color: var(--forest); }
+.t-cui-head .t-latin { font-style: italic; color: var(--ink-soft); }
+.t-cui-alto { font-weight: 800; color: var(--leaf); }
+.t-cui-basicos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.t-cui-caja { display: flex; flex-direction: column; gap: 6px; padding: 18px; border: var(--borde); border-radius: var(--r); box-shadow: var(--sombra); color: var(--forest); }
+.t-cui-caja h2 { font-size: 1.35rem; }
+.t-cui-caja p { font-weight: 700; }
+.t-cui-luz { background: var(--sol); }
+.t-cui-riego { background: var(--cielo); }
+.t-cui-nota { padding: 0.8em 1em; border-radius: 14px; background: #fff3c4; color: var(--forest); font-weight: 700; }
+.t-cui-consejos h2, .t-cui-ayuda h2 { font-size: 1.6rem; color: var(--forest); margin-bottom: 12px; }
+.t-cui-consejos ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: consejo; }
+.t-cui-consejos li { counter-increment: consejo; position: relative; display: flex; flex-direction: column; gap: 2px; padding: 14px 16px 14px 58px; background: #fff; border: var(--borde); border-radius: 16px; }
+.t-cui-consejos li::before { content: counter(consejo); position: absolute; left: 14px; top: 14px; width: 30px; height: 30px; display: grid; place-items: center; border: var(--borde); border-radius: 50%; background: var(--mint); font-family: var(--t-display), sans-serif; font-weight: 800; color: var(--forest); }
+.t-cui-consejos b { color: var(--forest); font-weight: 800; }
+.t-cui-consejos span { color: var(--ink-soft); font-size: 0.95rem; }
+.t-cui-ayuda { padding: 22px; border: var(--borde); border-radius: var(--r); background: var(--mint); display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.t-cui-ayuda h2 { margin-bottom: 0; }
+.t-cui-pie { text-align: center; font-size: 0.88rem; color: var(--ink-soft); }
+.t-cui-pie a { color: var(--leaf); font-weight: 800; }
+@media (max-width: 480px) {
+  .t-cui-head { grid-template-columns: 110px 1fr; gap: 14px; }
+  .t-cui-basicos { grid-template-columns: 1fr; }
+}
+
+/* Tarjetitas con QR para imprimir (/cuidados/tarjetas) */
+.t-tarj { padding: 28px 20px 48px; }
+.t-tarj-ayuda { max-width: 760px; margin: 0 auto 28px; display: flex; flex-direction: column; gap: 12px; }
+.t-tarj-ayuda h1 { font-size: 2.2rem; color: var(--forest); }
+.t-tarj-acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+.t-tarj-una summary { cursor: pointer; font-weight: 800; color: var(--forest); }
+.t-tarj-una ul { columns: 2; margin: 10px 0 0; padding-left: 18px; font-size: 0.92rem; }
+.t-tarj-una a { color: var(--leaf); }
+.t-tarj-hoja { display: flex; flex-wrap: wrap; gap: 6mm; justify-content: center; }
+.t-tarj-card { box-sizing: border-box; width: 90mm; height: 55mm; display: flex; align-items: center; gap: 4mm; padding: 5mm; background: #fff; border: 0.6mm solid var(--forest); border-radius: 4mm; break-inside: avoid; page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.t-tarj-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1mm; }
+.t-tarj-logo { height: 7mm; width: auto; align-self: flex-start; margin-bottom: 1.5mm; }
+.t-tarj-hola { font-size: 8pt; color: var(--ink-soft); }
+.t-tarj-card h2 { font-size: 15pt; line-height: 1.05; color: var(--forest); }
+.t-tarj-alto { font-size: 9pt; font-weight: 800; color: var(--leaf); }
+.t-tarj-cta { margin-top: 1.5mm !important; padding: 1mm 2mm; border-radius: 999px; background: var(--sol); font-size: 7.5pt; font-weight: 800; color: var(--forest); align-self: flex-start; }
+.t-tarj-qr { width: 32mm; height: 32mm; flex: none; }
+.t-tarj-qr svg { width: 100%; height: 100%; display: block; }
+@media print {
+  @page { size: letter; margin: 10mm; }
+  .tienda { background: #fff; }
+  .t-tarj { padding: 0; }
+  .t-tarj-ayuda { display: none; }
+  .t-tarj-hoja { justify-content: flex-start; gap: 4mm; }
+}
