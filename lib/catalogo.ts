@@ -36,7 +36,7 @@ export const NOTA_ENTREGA = 'No incluye instalación en pote de lujo.';
 export const UBICACION = {
   nombre: 'Home & Garden | Vivero',
   direccion: 'El Carrizal, Arraiján, Panamá Oeste',
-  horario: 'Sábados abierto al público. Otros días con cita.',
+  horario: 'Sábados de 9:00 a.m. a 3:00 p.m., abierto al público. Otros días con cita.',
   googleMaps: 'https://www.google.com/maps?cid=9452225721907630437',
   waze: 'https://waze.com/ul?q=' + encodeURIComponent('Home & Garden Vivero, El Carrizal, Arraiján') + '&navigate=yes',
 };
