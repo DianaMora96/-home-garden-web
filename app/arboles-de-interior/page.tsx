@@ -6,7 +6,8 @@ import Barra, { TIENDA_CUANTO } from '@/components/tienda/Barra';
 import BotonWhatsApp from '@/components/tienda/BotonWhatsApp';
 import BannerDescuento from '@/components/tienda/BannerDescuento';
 import { mostrarBannerDescuento } from '@/lib/suscriptores';
-import { TarjetaArbol, TarjetaVendido } from '@/components/tienda/TarjetaArbol';
+import { TarjetaVendido } from '@/components/tienda/TarjetaArbol';
+import CatalogoFiltrable from '@/components/tienda/CatalogoFiltrable';
 import { arboles, SITIO, WHATSAPP } from '@/lib/catalogo';
 import { CDN, entornoYappy, yappyConfigurado } from '@/lib/yappy';
 import '../tienda.css';
@@ -81,11 +82,7 @@ export default function ArbolesDeInterior() {
                 🌳 ¿No sabes cuál elegir? Haz el quiz y encuentra tu match
               </Link>
             </div>
-            <div className="t-grid">
-              {enTienda.map((a) => (
-                <TarjetaArbol key={a.id} a={a} cdn={cdn} activo={activo} />
-              ))}
-            </div>
+            <CatalogoFiltrable arboles={enTienda} cdn={cdn} activo={activo} />
           </div>
         </section>
 
