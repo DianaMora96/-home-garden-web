@@ -10,12 +10,16 @@ export const CONSEJOS = [
     texto: 'Mete un dedo en la tierra: si los primeros centímetros están secos, riega. Evita que quede agua acumulada en el plato.',
   },
   {
+    titulo: '¿Tu pote no tiene hueco de drenaje?',
+    texto: 'Después de cada riego revisa que no quede agua empozada en el fondo: si se acumula, la planta se ahoga. Pasa más de lo que crees.',
+  },
+  {
     titulo: 'Lejos del aire directo',
     texto: 'No lo pongas frente al aire acondicionado ni junto a una puerta con mucha corriente.',
   },
   {
     titulo: 'Hojas limpias',
-    texto: 'Limpia las hojas con un paño húmedo de vez en cuando para que respiren mejor y se vean brillantes.',
+    texto: 'Limpia las hojas de vez en cuando con un paño húmedo, solo con agua (sin jabón ni brillos), para que respiren mejor y se vean brillantes.',
   },
   {
     titulo: 'Gíralo de vez en cuando',
