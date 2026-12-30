@@ -33,8 +33,8 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Vivero de árboles, palmas y plantas de interior en Panamá | Home & Garden',
-    description: 'Árboles, palmas y plantas de interior escogidos a mano en nuestro vivero. Págalo con Yappy y te lo llevamos a domicilio.',
+    title: 'Árboles y plantas WOW para tu casa | Home & Garden Panamá',
+    description: 'Vivero de árboles, palmas y plantas de interior en Panamá. Cada árbol es único y lo escogemos a mano. Págalo con Yappy y te lo llevamos a domicilio.',
     url: '/',
     siteName: 'Home & Garden Panamá',
     locale: 'es_PA',
