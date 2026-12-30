@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Bricolage_Grotesque, Nunito } from 'next/font/google';
-import { ArrowRight, CreditCard, Droplets, MessageCircle, RefreshCw, Sparkles, Sprout, Sun, TreePine, Truck, Wind } from 'lucide-react';
+import { ArrowRight, CreditCard, Droplets, MessageCircle, RefreshCw, ShieldCheck, Sparkles, Sprout, Sun, TreePine, Truck, Wind } from 'lucide-react';
 import BotonWhatsApp from '@/components/tienda/BotonWhatsApp';
 import BannerDescuento from '@/components/tienda/BannerDescuento';
 import { mostrarBannerDescuento } from '@/lib/suscriptores';
 import Barra from '@/components/tienda/Barra';
 import { TarjetaArbol, TarjetaVendido } from '@/components/tienda/TarjetaArbol';
-import { arboles, DESTACADOS, plantas, ENTREGA, formatoBalboas, NOTA_ENTREGA, regalos, SITIO, WHATSAPP } from '@/lib/catalogo';
+import { arboles, DESTACADOS, GARANTIA, plantas, ENTREGA, formatoBalboas, NOTA_ENTREGA, regalos, SITIO, WHATSAPP } from '@/lib/catalogo';
 import { CDN, entornoYappy, yappyConfigurado } from '@/lib/yappy';
 import './tienda.css';
 
@@ -245,6 +245,19 @@ export default function Tienda() {
                 </li>
               ))}
             </ol>
+            <div className="t-garantia" id="garantia">
+              <ShieldCheck className="t-garantia-icono" size={40} strokeWidth={2.2} aria-hidden="true" />
+              <div>
+                <h3>{GARANTIA.titulo}</h3>
+                <p className="t-garantia-resumen">{GARANTIA.resumen}</p>
+                <ol>
+                  {GARANTIA.pasos.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ol>
+                <p className="t-garantia-nota">{GARANTIA.noCubre}</p>
+              </div>
+            </div>
           </div>
         </section>
 

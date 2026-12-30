@@ -31,6 +31,18 @@ export function entregaPara(arbolId: string): number {
   return ENTREGA_PEQUENOS.includes(arbolId) ? ENTREGA_ECONOMICA : ENTREGA;
 }
 export const NOTA_ENTREGA = 'No incluye instalación en pote de lujo.';
+// Garantía de entrega: cubre solo daños del transporte, no el cuidado en casa.
+export const GARANTIA = {
+  titulo: 'Garantía de entrega',
+  resumen: 'Tu árbol llega sano. Si algo le pasa en el camino, lo resolvemos.',
+  pasos: [
+    'Revísalo con nosotros en el momento de la entrega.',
+    'Si notas un daño del transporte (ramas quebradas, pote roto o una plaga visible), mándanos fotos por WhatsApp dentro de las primeras 24 horas.',
+    'Lo reparamos o lo cambiamos por una pieza de valor similar.',
+  ],
+  noCubre:
+    'No cubre falta o exceso de riego, poca luz, cambio de pote o trasplante, mascotas, ni la caída normal de algunas hojas en las primeras 2 a 4 semanas mientras se adapta a su nuevo hogar. Si lo recoges en el vivero, la garantía termina al recibirlo.',
+};
 export const DIAS_ENTREGA = 'Entregamos únicamente jueves o viernes. Te avisamos antes de la visita.';
 
 export type Arbol = {
