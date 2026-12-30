@@ -77,6 +77,9 @@ export default function ArbolesDeInterior() {
               <Link className="t-probar t-probar-banner" href="/prueba-en-tu-espacio">
                 <Sofa size={16} strokeWidth={2.5} aria-hidden="true" /> Nuevo: prueba cualquier árbol en una foto de tu espacio
               </Link>
+              <Link className="t-probar t-probar-banner t-quiz-link" href="/que-arbol-va-conmigo">
+                🌳 ¿No sabes cuál elegir? Haz el quiz y encuentra tu match
+              </Link>
             </div>
             <div className="t-grid">
               {enTienda.map((a) => (
