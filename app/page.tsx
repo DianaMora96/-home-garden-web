@@ -172,7 +172,7 @@ export default function Tienda() {
                 <Sparkles size={14} strokeWidth={2.5} aria-hidden="true" /> Vivero de árboles, palmas y plantas de interior
               </span>
               <h1>
-                Árboles de interior <span className="t-subrayado">para tu casa</span>
+                Árboles y plantas <span className="t-subrayado">WOW</span> para tu casa
               </h1>
               <p>
                 Somos un vivero de árboles, palmas y plantas de interior en Panamá. Cada árbol es único y lo escogemos a mano. Elige el tuyo, págalo con Yappy, tarjeta o ACH, y te lo
