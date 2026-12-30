@@ -1,7 +1,9 @@
 // Guía de cuidados única (/cuidados). Es la misma para todos los árboles y
 // plantas: el QR de la tarjetita que va en cada entrega apunta aquí.
 export const LUZ = 'Mucha luz natural: cerca de una ventana, claro todo el día. Mientras más luz, más feliz.';
-export const RIEGO = 'Mete un dedo en la tierra: si los primeros centímetros están secos, riega. Si todavía está húmeda, espera unos días. Mejor de menos que de más.';
+export const RIEGO = 'Antes de regar, mete un dedo en la tierra: si los primeros centímetros están secos, riega. Si todavía está húmeda, espera unos días.';
+export const CANTIDAD_AGUA =
+  'Depende mucho del tamaño del pote: entre más grande, más agua. Y como es un árbol, toma más agua que una planta promedio. Como referencia, a nuestros árboles les damos entre 2 y 2.5 litros en cada riego, siempre revisando antes cómo está la tierra.';
 
 export const CONSEJOS = [
   {

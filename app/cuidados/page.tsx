@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Bricolage_Grotesque, Nunito } from 'next/font/google';
 import { Droplets, MessageCircle, Sun } from 'lucide-react';
 import { WHATSAPP } from '@/lib/catalogo';
-import { CONSEJOS, LUZ, RIEGO } from '@/lib/cuidados';
+import { CANTIDAD_AGUA, CONSEJOS, LUZ, RIEGO } from '@/lib/cuidados';
 import '../tienda.css';
 
 const display = Bricolage_Grotesque({ subsets: ['latin'], weight: ['600', '700', '800'], variable: '--t-display' });
@@ -46,6 +46,9 @@ export default function Cuidados() {
               <Droplets size={28} strokeWidth={2.5} aria-hidden="true" />
               <h2>Riego</h2>
               <p>{RIEGO}</p>
+              <p className="t-cui-cantidad">
+                <b>¿Cuánta agua?</b> {CANTIDAD_AGUA}
+              </p>
             </div>
           </section>
 

@@ -483,3 +483,4 @@
 }
 .t-cui .t-cui-head-solo { grid-template-columns: 1fr; text-align: center; }
 .t-cui .t-cui-head-solo > div { align-items: center; }
+.t-cui .t-cui-cantidad { margin-top: 10px; padding-top: 10px; border-top: 2px dashed rgba(18, 63, 36, 0.25); }
