@@ -31,6 +31,16 @@ export function entregaPara(arbolId: string): number {
   return ENTREGA_PEQUENOS.includes(arbolId) ? ENTREGA_ECONOMICA : ENTREGA;
 }
 export const NOTA_ENTREGA = 'No incluye instalación en pote de lujo.';
+// Ubicación del vivero para el pie de página. Si `direccion` u `horario`
+// están vacíos, no se muestran. Los botones abren Google Maps y Waze.
+export const UBICACION = {
+  nombre: 'Home & Garden | Vivero',
+  direccion: '',
+  horario: '',
+  googleMaps: 'https://www.google.com/maps?cid=9452225721907630437',
+  waze: 'https://waze.com/ul?q=' + encodeURIComponent('Home & Garden Vivero Panamá') + '&navigate=yes',
+};
+
 // Garantía de entrega: cubre solo daños del transporte, no el cuidado en casa.
 export const GARANTIA = {
   titulo: 'Garantía de entrega',

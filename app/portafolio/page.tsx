@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import PieDePagina from '@/components/tienda/PieDePagina';
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -230,17 +231,7 @@ export default function Portafolio() {
         </section>
       </main>
 
-      <footer className="t-pie port-pie">
-        <div className="t-wrap t-pie-in">
-          <img src="/brand/HG-logo-horizontal-blanco.svg" alt="Home & Garden, vivero y paisajismo" />
-          <p>
-            © {new Date().getFullYear()} Home & Garden Panamá ·{' '}
-            <Link className="t-pie-equipo" href="/">
-              Tienda de árboles
-            </Link>
-          </p>
-        </div>
-      </footer>
+      <PieDePagina className="port-pie" />
     </div>
   );
 }
