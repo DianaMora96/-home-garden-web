@@ -1,13 +1,16 @@
-// Consejos generales que salen en la página de cuidados de cada árbol
-// (/cuidados/<id>), debajo de su luz y su riego.
+// Guía de cuidados única (/cuidados). Es la misma para todos los árboles y
+// plantas: el QR de la tarjetita que va en cada entrega apunta aquí.
+export const LUZ = 'Mucha luz natural: cerca de una ventana, claro todo el día. Mientras más luz, más feliz.';
+export const RIEGO = 'Mete un dedo en la tierra: si los primeros centímetros están secos, riega. Si todavía está húmeda, espera unos días. Mejor de menos que de más.';
+
 export const CONSEJOS = [
   {
     titulo: 'Las primeras semanas',
     texto: 'Es normal que pierda algunas hojas al cambiar de espacio. Evita moverlo de lugar mientras se adapta.',
   },
   {
-    titulo: 'Cómo saber si toca regar',
-    texto: 'Mete un dedo en la tierra: si los primeros centímetros están secos, riega. Evita que quede agua acumulada en el plato.',
+    titulo: 'Nada de agua en el plato',
+    texto: 'Si el pote tiene plato, bótale el agua que quede ahí después de regar.',
   },
   {
     titulo: '¿Tu pote no tiene hueco de drenaje?',
@@ -26,5 +29,3 @@ export const CONSEJOS = [
     texto: 'Dale un cuarto de vuelta al pote cada dos o tres semanas para que crezca parejo hacia la luz.',
   },
 ];
-
-export const LUZ_POR_DEFECTO = 'Muy luminosa, luz natural abundante';

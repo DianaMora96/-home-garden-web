@@ -531,11 +531,6 @@ export const plantas: Arbol[] = [
   },
 ];
 
-// Busca un árbol o planta por id (para la página de cuidados).
-export function piezaPorId(id: string): Arbol | undefined {
-  return [...arboles, ...plantas].find((a) => a.id === id);
-}
-
 // Todo lo que se puede comprar en línea (árboles + plantas).
 export const todasLasPiezas: Arbol[] = [...arboles, ...plantas];
 

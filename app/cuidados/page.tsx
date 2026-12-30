@@ -1,35 +1,24 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import { Bricolage_Grotesque, Nunito } from 'next/font/google';
 import { Droplets, MessageCircle, Sun } from 'lucide-react';
-import { arboles, piezaPorId, plantas, WHATSAPP } from '@/lib/catalogo';
-import { CONSEJOS, LUZ_POR_DEFECTO } from '@/lib/cuidados';
-import '../../tienda.css';
+import { WHATSAPP } from '@/lib/catalogo';
+import { CONSEJOS, LUZ, RIEGO } from '@/lib/cuidados';
+import '../tienda.css';
 
 const display = Bricolage_Grotesque({ subsets: ['latin'], weight: ['600', '700', '800'], variable: '--t-display' });
 const body = Nunito({ subsets: ['latin'], weight: ['400', '600', '700', '800'], variable: '--t-body' });
 
-// Una página por árbol o planta. El cliente llega escaneando el QR de la
-// tarjetita que va con la entrega (ver /cuidados/tarjetas).
-export function generateStaticParams() {
-  return [...arboles, ...plantas].map((a) => ({ id: a.id }));
-}
-export const dynamicParams = false;
+export const metadata: Metadata = {
+  title: 'Cuidados de tu árbol | Home & Garden',
+  robots: { index: false, follow: false },
+};
 
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-  const a = piezaPorId((await params).id);
-  return {
-    title: a ? `Cuidados de tu ${a.nombre} | Home & Garden` : 'Cuidados | Home & Garden',
-    robots: { index: false, follow: false },
-  };
-}
-
-export default async function Cuidados({ params }: { params: Promise<{ id: string }> }) {
-  const a = piezaPorId((await params).id);
-  if (!a) notFound();
-
-  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hola Home & Garden, tengo una pregunta sobre el cuidado de mi ${a.nombre} de ${a.altura} m.`)}`;
+// Guía de cuidados única. El cliente llega escaneando el QR de la tarjetita
+// que va con la entrega (ver /cuidados/tarjetas). No cambiar esta dirección:
+// ya está impresa en las tarjetas.
+export default function Cuidados() {
+  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola Home & Garden, tengo una pregunta sobre el cuidado de mi árbol.')}`;
 
   return (
     <div className={`tienda ${display.variable} ${body.variable}`}>
@@ -39,17 +28,11 @@ export default async function Cuidados({ params }: { params: Promise<{ id: strin
             <img src="/brand/HG-logo-horizontal-color.svg" alt="Home & Garden" />
           </Link>
 
-          <header className="t-cui-head">
-            {a.foto && (
-              <div className="t-cui-foto">
-                <img src={a.foto} alt={a.nombre} />
-              </div>
-            )}
+          <header className="t-cui-head t-cui-head-solo">
             <div>
               <span className="t-chip">Gracias por adoptarme 🌿</span>
-              <h1>Los cuidados de tu {a.nombre}</h1>
-              {a.latin && <p className="t-latin">{a.latin}</p>}
-              <p className="t-cui-alto">{a.altura} m de alto</p>
+              <h1>Los cuidados de tu árbol</h1>
+              <p className="t-cui-alto">Lo escogimos a mano para ti. Con esto va a estar feliz por muchos años.</p>
             </div>
           </header>
 
@@ -57,16 +40,14 @@ export default async function Cuidados({ params }: { params: Promise<{ id: strin
             <div className="t-cui-caja t-cui-luz">
               <Sun size={28} strokeWidth={2.5} aria-hidden="true" />
               <h2>Luz</h2>
-              <p>{a.luz ?? LUZ_POR_DEFECTO}</p>
+              <p>{LUZ}</p>
             </div>
             <div className="t-cui-caja t-cui-riego">
               <Droplets size={28} strokeWidth={2.5} aria-hidden="true" />
               <h2>Riego</h2>
-              <p>{a.riego}</p>
+              <p>{RIEGO}</p>
             </div>
           </section>
-
-          {a.nota && <p className="t-cui-nota">{a.nota}</p>}
 
           <section className="t-cui-consejos">
             <h2>Consejos para que esté feliz</h2>
