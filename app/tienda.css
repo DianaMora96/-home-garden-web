@@ -50,7 +50,7 @@
 .t-barra-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 10px; padding-bottom: 10px; }
 .t-barra-logo { height: 40px; width: auto; display: block; }
 .t-barra-nav { display: flex; align-items: center; gap: 6px; font-size: 0.95rem; font-weight: 700; }
-.t-barra-nav a { color: var(--forest); text-decoration: none; padding: 0.45em 0.8em; border-radius: 999px; transition: background 0.15s; }
+.t-barra-nav a { white-space: nowrap; color: var(--forest); text-decoration: none; padding: 0.45em 0.8em; border-radius: 999px; transition: background 0.15s; }
 .t-barra-nav a:hover { background: var(--mint); }
 .t-barra-nav .t-barra-cat, .t-barra-nav .t-barra-wa { border: var(--borde); font-weight: 800; margin-left: 4px; }
 .t-barra-nav .t-barra-cat { background: var(--sol); }
@@ -370,7 +370,7 @@
 .t-menu summary::-webkit-details-marker { display: none; }
 .t-menu-lista { position: absolute; right: 0; top: calc(100% + 10px); display: flex; flex-direction: column; min-width: 220px; padding: 8px; border: var(--borde); border-radius: 18px; background: #fff; box-shadow: var(--sombra); }
 .t-menu-lista a { padding: 0.7em 0.9em; border-radius: 12px; font-size: 1rem; }
-@media (max-width: 1000px) {
+@media (max-width: 1320px) {
   .t-barra-nav .t-barra-link { display: none; }
   .t-menu { display: block; }
 }
@@ -466,3 +466,66 @@
 }
 .t-quiz-link { background: var(--sol); }
 .t-quiz-nota { font-size: 0.85rem !important; color: var(--ink-soft); }
+/* Botón "Avísame si llega uno parecido" en los vendidos antiguos */
+.t-vendido-parecidos { align-self: flex-start; margin-top: 4px; padding: 0.3em 0.7em; border: 2px solid var(--forest); border-radius: 999px; background: var(--mint); color: var(--forest); font-size: 0.8rem; font-weight: 800; text-decoration: none; }
+.t-vendido-parecidos:hover { background: var(--sol); }
+
+/* Guía de cuidados (/cuidados). El QR de la tarjetita de cada entrega lleva aquí. */
+.t-cui { padding-bottom: 56px; }
+.t-cui-hero { background: var(--mint); border-bottom: var(--borde); padding: 18px 0 36px; }
+.t-cui-hero-in, .t-cui-wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.t-cui-logo img { height: 38px; width: auto; display: block; }
+.t-cui-hero-grid { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; margin-top: 20px; }
+.t-cui-hero-txt { display: flex; flex-direction: column; gap: 12px; }
+.t-cui-hero h1 { font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1.02; color: var(--forest); }
+.t-cui-hero h1 .t-subrayado { position: relative; z-index: 0; }
+.t-cui-sub { font-size: 1.1rem; font-weight: 700; color: var(--forest); max-width: 34em; }
+.t-cui-saltos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.t-cui-saltos a { padding: 0.4em 0.9em; border: var(--borde); border-radius: 999px; background: #fff; color: var(--forest); font-weight: 800; font-size: 0.88rem; text-decoration: none; }
+.t-cui-saltos a:hover { background: var(--sol); }
+.t-cui-foto { display: none; }
+.t-cui-wrap { display: flex; flex-direction: column; gap: 40px; margin-top: 32px; }
+.t-cui-titulo { font-size: clamp(1.6rem, 4vw, 2.3rem); color: var(--forest); margin-bottom: 16px; }
+
+.t-cui-basicos { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.t-cui-caja { display: flex; flex-direction: column; gap: 8px; padding: 22px; border: var(--borde); border-radius: var(--r); box-shadow: var(--sombra); color: var(--forest); }
+.t-cui-icono { display: grid; place-items: center; width: 52px; height: 52px; border: var(--borde); border-radius: 50%; background: #fff; margin-bottom: 4px; }
+.t-cui-caja h2 { font-size: 1.5rem; }
+.t-cui-caja p { font-weight: 700; }
+.t-cui .t-cui-caja .t-cui-dato { margin-top: auto; padding-top: 10px; font-family: var(--t-display); font-weight: 800; font-size: 1.5rem; }
+.t-cui-luz { background: var(--sol); }
+.t-cui-riego { background: var(--cielo); }
+.t-cui-agua { background: #fff; }
+
+.t-cui-consejos ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; counter-reset: consejo; }
+.t-cui-consejos li { counter-increment: consejo; position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 16px 62px; background: #fff; border: var(--borde); border-radius: 18px; }
+.t-cui-consejos li::before { content: counter(consejo); position: absolute; left: 16px; top: 15px; width: 32px; height: 32px; display: grid; place-items: center; border: var(--borde); border-radius: 50%; background: var(--mint); font-family: var(--t-display), sans-serif; font-weight: 800; color: var(--forest); }
+.t-cui-consejos li:nth-child(3n + 2)::before { background: var(--sol); }
+.t-cui-consejos li:nth-child(3n)::before { background: var(--cielo); }
+.t-cui-consejos b { color: var(--forest); font-weight: 800; font-size: 1.05rem; }
+.t-cui-consejos span { color: var(--ink-soft); font-size: 0.97rem; }
+
+.t-cui-final { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.t-cui-ayuda, .t-cui-mant { padding: 26px; border: var(--borde); border-radius: var(--r); box-shadow: var(--sombra); display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.t-cui-ayuda { background: var(--mint); }
+.t-cui-mant { background: #fff3d6; }
+.t-cui-ayuda h2, .t-cui-mant h2 { font-size: 1.7rem; color: var(--forest); }
+.t-cui-precio { font-family: var(--t-display); font-weight: 800; font-size: 1.4rem; color: var(--forest); }
+.t-cui-ayuda .t-btn, .t-cui-mant .t-btn { margin-top: auto; }
+.t-cui-pie { text-align: center; font-size: 0.9rem; color: var(--ink-soft); }
+.t-cui-pie a { color: var(--leaf); font-weight: 800; }
+
+@media (min-width: 760px) {
+  .t-cui-basicos { grid-template-columns: repeat(3, 1fr); }
+  .t-cui-consejos ol { grid-template-columns: 1fr 1fr; }
+  .t-cui-consejos li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .t-cui-final { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 980px) {
+  .t-cui-hero { padding: 22px 0 56px; }
+  .t-cui-hero-grid { grid-template-columns: 1.25fr 1fr; gap: 48px; margin-top: 28px; }
+  .t-cui-foto { display: block; position: relative; aspect-ratio: 4 / 5; max-height: 460px; justify-self: center; border: var(--borde); border-radius: 28px; overflow: hidden; box-shadow: 8px 8px 0 var(--forest); transform: rotate(2deg); background: #fff; }
+  .t-cui-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .t-cui-foto-chip { position: absolute; left: 14px; bottom: 14px; padding: 0.4em 0.9em; border: var(--borde); border-radius: 999px; background: var(--sol); font-weight: 800; color: var(--forest); font-size: 0.9rem; transform: rotate(-3deg); }
+  .t-cui-wrap { gap: 56px; margin-top: 56px; }
+}
