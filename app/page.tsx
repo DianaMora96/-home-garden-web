@@ -76,6 +76,7 @@ const cuidados = [
 ];
 
 const proyectos = [
+  { foto: 14, alt: 'Árbol en pote redondo de piedra en una terraza con vista al mar' },
   { foto: 1, alt: 'Árbol de interior en pote blanco texturizado junto a una ventana' },
   { foto: 9, alt: 'Árbol en pote blanco ovalado en un lobby de vidrio y mármol' },
   { foto: 4, alt: 'Lobby con sofás curvos, potes de lujo y jardín tropical al fondo' },
